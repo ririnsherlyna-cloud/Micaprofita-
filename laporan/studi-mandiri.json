@@ -1,51 +1,84 @@
 {
  "protokol": "KURIKULUM-MANDIRI-V1",
- "tanggal": "2026-12-07",
- "dihasilkan": "2026-12-07T00:10:14.980Z",
- "topik": "likuidasi",
- "kenapaTopikIni": "rotasi kurikulum — topik paling lama tak disentuh (2026-11-29)",
+ "tanggal": "2026-12-08",
+ "dihasilkan": "2026-12-08T00:03:18.132Z",
+ "topik": "mikrostruktur",
+ "kenapaTopikIni": "rotasi kurikulum — topik paling lama tak disentuh (2026-11-30)",
  "koin": [
   "BTCUSDT",
   "ETHUSDT",
   "SOLUSDT",
   "ZECUSDT",
   "XRPUSDT",
-  "STRKUSDT",
   "BNBUSDT",
-  "PEPEUSDT",
+  "STRKUSDT",
   "NEARUSDT",
-  "RWUSDUSDT",
-  "HYPEUSDT",
-  "DOGEUSDT"
+  "NVDABUSDT",
+  "RLUSDUSDT",
+  "PEPEUSDT",
+  "HYPEUSDT"
  ],
  "rumusDiuji": [
   {
-   "id": "FM-LQ-01",
-   "nama": "Proksi kaskade likuidasi",
-   "jenis": "sinyal",
+   "id": "FM-MS-01",
+   "nama": "Mikro-harga Stoikov (snapshot order book)",
+   "jenis": "alat",
    "vonis": "MESIN-BELUM-ADA — rumus tersimpan; mesin bisa diutak-atik organ berikutnya"
   },
   {
-   "id": "FM-LQ-02",
-   "nama": "Jarak ke cluster likuidasi umum",
+   "id": "FM-MS-02",
+   "nama": "Penaksir spread Roll",
    "jenis": "alat",
    "vonis": "MESIN-BELUM-ADA — rumus tersimpan; mesin bisa diutak-atik organ berikutnya"
+  },
+  {
+   "id": "FM-MS-03",
+   "nama": "Amihud tak-likuiditas",
+   "jenis": "sinyal-filter",
+   "nPakai": 396,
+   "nTahan": 80,
+   "hitPakaiTahan": 56.3,
+   "hitBaselineSamaMomen": 49.2,
+   "sah": true,
+   "vonis": "LAYAK-USUL",
+   "gerbang": "hit-terfilter ≥ baseline+3 poin & holdout n ≥ 20"
+  },
+  {
+   "id": "FM-MS-04",
+   "nama": "Rasio wick likuidasi",
+   "jenis": "sinyal",
+   "pakai": 150,
+   "noTrade": 246,
+   "hitPct": 42,
+   "latihHit": 43.3,
+   "latihN": 120,
+   "holdoutHit": 36.7,
+   "holdoutN": 30,
+   "netPct": -135.8,
+   "vonis": "DITOLAK",
+   "gerbang": "holdout ≥ 51.88% & n ≥ 20"
   }
  ],
  "alatTerukur": [
   {
-   "id": "FM-LQ-02",
-   "nama": "Jarak ke cluster likuidasi umum",
-   "fungsi": "jarak-cluster",
+   "id": "FM-MS-01",
+   "nama": "Mikro-harga Stoikov (snapshot order book)",
+   "fungsi": "mikro-harga",
+   "status": "konteks-hari-ini"
+  },
+  {
+   "id": "FM-MS-02",
+   "nama": "Penaksir spread Roll",
+   "fungsi": "spread-roll",
    "status": "konteks-hari-ini"
   }
  ],
- "vonisHarian": "DITOLAK 0 — dinding holdout belum ditembus; angka dicatat, belajar terus (anti-karantina)",
+ "vonisHarian": "USUL 1 rumus (FM-MS-03) — menunggu konfirmasi ledger hidup ≥ 20 vonis matang sebelum duduk di meja musyawarah",
  "hukum": [
   "lilin ≤ T saja (buta)",
   "nilai close T+24j − fee 0,2%",
   "holdout 20% akhir",
   "anti-overfit: gagal verifikasi = dibuang"
  ],
- "segel": "5c2ece74cedd9200"
+ "segel": "c94662c025970800"
 }
