@@ -1,7 +1,7 @@
 {
   "versi": "V262-IMPAS-CERDAS",
-  "dihasilkan": "2026-12-25T16:17:10.012Z",
-  "siklus": 4643,
+  "dihasilkan": "2026-12-25T16:30:26.473Z",
+  "siklus": 4644,
   "dimensi": 17,
   "registri": {
     "totalNama": 307,
@@ -146,12 +146,12 @@
     },
     "biasKonteks": {
       "BUY-NAIK": {
-        "bias": -0.003,
-        "nZona": 227,
+        "bias": -0.005,
+        "nZona": 228,
         "statusZona": "NETRAL",
-        "nRecent7h": 141,
+        "nRecent7h": 142,
         "geserKeyakinan": 0,
-        "ket": "tracker 0.4 + pelajaran 0.4 + recent-7h 0.2 (Nevron StrategyAdapter) — zona BUY-NAIK NETRAL (47.6%, n=227)"
+        "ket": "tracker 0.4 + pelajaran 0.4 + recent-7h 0.2 (Nevron StrategyAdapter) — zona BUY-NAIK NETRAL (47.4%, n=228)"
       },
       "SELL-NAIK": {
         "bias": 0.178,
@@ -178,10 +178,10 @@
         "ket": "tracker 0.4 + pelajaran 0.4 + recent-7h 0.2 (Nevron StrategyAdapter) — zona SELL-TURUN NETRAL (51.6%, n=254)"
       },
       "BUY-PARABOLIK": {
-        "bias": -0.255,
+        "bias": -0.254,
         "nZona": 134,
         "statusZona": "RACUN",
-        "nRecent7h": 67,
+        "nRecent7h": 66,
         "geserKeyakinan": -8,
         "ket": "tracker 0.4 + pelajaran 0.4 + recent-7h 0.2 (Nevron StrategyAdapter) — zona BUY-PARABOLIK RACUN (41.8%, n=134)"
       },
@@ -194,7 +194,14 @@
         "ket": "tracker 0.4 + pelajaran 0.4 + recent-7h 0.2 (Nevron StrategyAdapter) — zona SELL-PARABOLIK EMAS (77.8%, n=54)"
       }
     },
-    "loop": [],
+    "loop": [
+      {
+        "jenis": "repetisi",
+        "pola": "BUY/NAIK",
+        "repetisi": 3,
+        "ket": "vonis 'BUY/NAIK' berulang 3× berturut — waspadai bias lane; sinyal searah pola ini dinilai lebih keras"
+      }
+    ],
     "reliabilitasPelajaran": [
       {
         "pola": "arahLawanRezim",
@@ -226,7 +233,15 @@
         "saran": "melawan arus koin/rezim butuh bukti jauh lebih kuat — keyakinan kini dipotong bila arah melawan rezim"
       }
     ],
-    "intervensiSiklusIni": [],
+    "intervensiSiklusIni": [
+      {
+        "waktu": "2026-12-25T16:30:26.473Z",
+        "jenis": "deteksi-loop",
+        "target": "riwayat vonis lane ARAH",
+        "tindakan": "diawasi — sinyal searah pola dinilai lebih keras",
+        "alasan": "vonis 'BUY/NAIK' berulang 3× berturut — waspadai bias lane; sinyal searah pola ini dinilai lebih keras"
+      }
+    ],
     "vetoSiklusIni": {
       "estimator": 0,
       "prediktor": 0
@@ -806,6 +821,16 @@
   "vetoSiklusIni": {
     "arah": [
       {
+        "simbol": "PEPE",
+        "arah": "SELL",
+        "kunci": [
+          "tren-4h-lawan"
+        ],
+        "alasan": [
+          "rangka waktu 4h menolak: EMA-align 4h 1.00 berlawanan SELL sementara 1h sendirian"
+        ]
+      },
+      {
         "simbol": "PUMP",
         "arah": "SELL",
         "kunci": [
@@ -817,6 +842,16 @@
       },
       {
         "simbol": "MSTRB",
+        "arah": "SELL",
+        "kunci": [
+          "tren-4h-lawan"
+        ],
+        "alasan": [
+          "rangka waktu 4h menolak: EMA-align 4h 1.00 berlawanan SELL sementara 1h sendirian"
+        ]
+      },
+      {
+        "simbol": "ANTB",
         "arah": "SELL",
         "kunci": [
           "tren-4h-lawan"
@@ -853,6 +888,16 @@
         ],
         "alasan": [
           "rangka waktu 4h menolak: EMA-align 4h -1.00 berlawanan BUY sementara 1h sendirian"
+        ]
+      },
+      {
+        "simbol": "FIL",
+        "arah": "SELL",
+        "kunci": [
+          "tren-4h-lawan"
+        ],
+        "alasan": [
+          "rangka waktu 4h menolak: EMA-align 4h 1.00 berlawanan SELL sementara 1h sendirian"
         ]
       },
       {
@@ -898,17 +943,7 @@
         ]
       },
       {
-        "simbol": "LISTA",
-        "arah": "BUY",
-        "kunci": [
-          "tren-4h-lawan"
-        ],
-        "alasan": [
-          "rangka waktu 4h menolak: EMA-align 4h -1.00 berlawanan BUY sementara 1h sendirian"
-        ]
-      },
-      {
-        "simbol": "PLUME",
+        "simbol": "TIA",
         "arah": "SELL",
         "kunci": [
           "tren-4h-lawan"
@@ -918,7 +953,7 @@
         ]
       },
       {
-        "simbol": "PENDLE",
+        "simbol": "PLUME",
         "arah": "SELL",
         "kunci": [
           "tren-4h-lawan"
@@ -964,35 +999,35 @@
       "delta1d": 2
     },
     "dominasi": {
-      "pct": 54.45,
+      "pct": 54.46,
       "sumber": "coingecko",
-      "ket": "dominasi kapitalisasi pasar BTC 54.45% (CoinGecko)"
+      "ket": "dominasi kapitalisasi pasar BTC 54.46% (CoinGecko)"
     },
-    "fundingBtcPct": 0.0025,
-    "fundingEthPct": 0.0018,
+    "fundingBtcPct": 0.0026,
+    "fundingEthPct": 0.002,
     "oiBtc": {
-      "nilaiJuta": 1735,
-      "deltaPct": 0.0036
+      "nilaiJuta": 1733,
+      "deltaPct": -0.0013
     },
     "oiEth": {
-      "nilaiJuta": 1086,
-      "deltaPct": 0.0009
+      "nilaiJuta": 1085,
+      "deltaPct": -0.0008
     },
     "okx": {
       "dari": 561,
-      "naikPct": 24.8,
-      "medianChgPct": -1,
-      "dispersiPct": 5.11,
-      "altseasonProxy": -0.33,
-      "dominasiVolumeOkxPct": 41.65,
+      "naikPct": 22.8,
+      "medianChgPct": -1.06,
+      "dispersiPct": 5.62,
+      "altseasonProxy": -0.36,
+      "dominasiVolumeOkxPct": 41.59,
       "ket": "dari tickers swap OKX — konstan per siklus: masuk iklim & narasi, bukan pemilih arah (pelajaran forensik)"
     },
     "breadthNaikPct": 27.6,
     "breadthDari": 123,
     "rezim": "NAIK",
-    "hargaBTC": 49489.5,
+    "hargaBTC": 49432.34,
     "atrPctBTC": 0.89,
-    "narasi": "BTC berdiri di 49489.5 dalam rezim NAIK (ATR per jam 0.89%) — breadth pasar 28% koin naik (123 pasangan diukur). Sentimen terukur Fear & Greed 15 — Extreme Fear (kemarin 13, Δ7 hari +5 — sentimen cenderung stabil): ketakutan ekstrem; historisnya zona akumulasi kontrarian — tetapi pisau jatuh tetap dilarang ditadah. dominasi kapitalisasi pasar BTC 54.45% (CoinGecko) — dominasi naik artinya dana berlindung ke mayor dan altcoin tertekan. Funding BTC 0.0025% · ETH 0.0018% per interval — tidak ada kerumunan ekstrem di derivatif. Open interest BTC $1735 juta (Δ0.36% sejak denyut lalu — posisi stabil). Lintas-pasar swap OKX (561 instrumen): 24.8% naik, median 24j -1%, sebaran p10–p90 5.11% — pasar bergerak bersama Lapis SAMUDRA-DALAM (V257) kini membaca struktur harian 90 hari (EMA/RSI/MACD daily, Donchian 30 hari, jarak puncak-lantai kuartal, momentum bulanan, streak, rasio volatilitas 7d/30d), posisi kerumunan akun & agresor taker (OKX rubik), basis perp-vs-spot, jam funding, gradien order book, dan 6 interaksi antar-faktor — registri 72 param bernama per kandang; dominasi BTC naik 0.00 poin sejak denyut lalu, ETH/BTC 7 hari -3.8% (risk-off ke BTC) Komite ARAH kini menimbang 17 dimensi berbobot dalam registri 72 parameter bernama per kandang + 35 parameter metakognitif Nevron (≈720 pengukuran kandang + 35×kandidat per denyut): multi-timeframe 1h+4h, riwayat funding, order book, persentil lintas-pasar, kalender, GARCH/MC — tiap param DICATAT nasihatnya per prediksi lalu dinilai medan (sekolah parameter), dan keyakinan tiap kandidat dinilai 7-faktor metakognitif + prediktor kegagalan pra-kunci sebelum otak berani mengunci",
+    "narasi": "BTC berdiri di 49432.3 dalam rezim NAIK (ATR per jam 0.89%) — breadth pasar 28% koin naik (123 pasangan diukur). Sentimen terukur Fear & Greed 15 — Extreme Fear (kemarin 13, Δ7 hari +5 — sentimen cenderung stabil): ketakutan ekstrem; historisnya zona akumulasi kontrarian — tetapi pisau jatuh tetap dilarang ditadah. dominasi kapitalisasi pasar BTC 54.46% (CoinGecko) — dominasi naik artinya dana berlindung ke mayor dan altcoin tertekan. Funding BTC 0.0026% · ETH 0.0020% per interval — tidak ada kerumunan ekstrem di derivatif. Open interest BTC $1733 juta (Δ-0.13% sejak denyut lalu — posisi stabil). Lintas-pasar swap OKX (561 instrumen): 22.8% naik, median 24j -1.06%, sebaran p10–p90 5.62% — pasar bergerak bersama Lapis SAMUDRA-DALAM (V257) kini membaca struktur harian 90 hari (EMA/RSI/MACD daily, Donchian 30 hari, jarak puncak-lantai kuartal, momentum bulanan, streak, rasio volatilitas 7d/30d), posisi kerumunan akun & agresor taker (OKX rubik), basis perp-vs-spot, jam funding, gradien order book, dan 6 interaksi antar-faktor — registri 72 param bernama per kandang; dominasi BTC naik 0.01 poin sejak denyut lalu, ETH/BTC 7 hari -3.8% (risk-off ke BTC) Komite ARAH kini menimbang 17 dimensi berbobot dalam registri 72 parameter bernama per kandang + 35 parameter metakognitif Nevron (≈720 pengukuran kandang + 35×kandidat per denyut): multi-timeframe 1h+4h, riwayat funding, order book, persentil lintas-pasar, kalender, GARCH/MC — tiap param DICATAT nasihatnya per prediksi lalu dinilai medan (sekolah parameter), dan keyakinan tiap kandidat dinilai 7-faktor metakognitif + prediktor kegagalan pra-kunci sebelum otak berani mengunci",
     "catatan": [
       "derivatif api.bybit.com gagal (HTTP 403)",
       "derivatif api.bytick.com gagal (HTTP 403)",
@@ -1003,57 +1038,57 @@
       "struktur harian: 10/10 kandang (klines 1d Binance 90 hari, vision→api)",
       "kerumunan OKX rubik: LS-akun 10/10 · taker-volume 0/10",
       "sumber-dilengkapi V263: posisi-besar 0/10 · agresor-binance 0/10 · bybit-linear 0/10",
-      "ETH/BTC risk-on/off: ETH/BTC 7 hari -3.80% — risk-OFF: dana berlindung di BTC"
+      "ETH/BTC risk-on/off: ETH/BTC 7 hari -3.77% — risk-OFF: dana berlindung di BTC"
     ],
     "v257": {
-      "dominasiDelta": 0,
+      "dominasiDelta": 0.01,
       "ethBtc": {
-        "roc7dPct": -3.8,
-        "ket": "ETH/BTC 7 hari -3.80% — risk-OFF: dana berlindung di BTC"
+        "roc7dPct": -3.77,
+        "ket": "ETH/BTC 7 hari -3.77% — risk-OFF: dana berlindung di BTC"
       },
-      "lsAkunBtc": 1.41,
-      "lsAkunEth": 1.88,
-      "jamFundingBtcJam": 15.71,
-      "ket": "Δdominasi antar-denyut +0 · ETH/BTC 7d -3.8% · LS-akun BTC 1.41 / ETH 1.88 · funding BTC berikutnya 15.7 jam"
+      "lsAkunBtc": 1.43,
+      "lsAkunEth": 1.91,
+      "jamFundingBtcJam": 15.49,
+      "ket": "Δdominasi antar-denyut +0.01 · ETH/BTC 7d -3.8% · LS-akun BTC 1.43 / ETH 1.91 · funding BTC berikutnya 15.5 jam"
     }
   },
   "perKandang": [
     {
       "simbol": "BTC",
-      "harga": 49489.5,
+      "harga": 49432.34,
       "rezim": "NAIK",
       "atrPct": 0.89,
-      "fundingPct": 0.0025,
-      "oiJuta": 1734.9,
-      "oiDeltaPct": 0.36,
+      "fundingPct": 0.0026,
+      "oiJuta": 1732.6,
+      "oiDeltaPct": -0.13,
       "jumlahParam": 67,
       "konsensus": {
         "momentum": {
-          "arah": 0.05,
-          "bicara": 13
+          "arah": -0.03,
+          "bicara": 12
+        },
+        "volatilitas": {
+          "arah": 0.12,
+          "bicara": 2
         },
         "aliran": {
-          "arah": 0.17,
+          "arah": 0.14,
           "bicara": 4
         },
         "tren": {
           "arah": 0.37,
           "bicara": 9
         },
-        "volatilitas": {
-          "arah": 0.35,
-          "bicara": 2
-        },
         "mikrostruktur": {
-          "arah": 0.35,
-          "bicara": 1
+          "arah": -0.45,
+          "bicara": 2
         },
         "derivatif": {
           "arah": 0.4,
           "bicara": 1
         },
         "interaksi": {
-          "arah": 0.25,
+          "arah": 0.26,
           "bicara": 1
         }
       },
@@ -1062,9 +1097,9 @@
           "param": "macd",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": -0.245,
+          "nilai": -0.253,
           "arah": -1,
-          "ket": "MACD histogram -0.245% dari harga dan menyempit — momentum menipis"
+          "ket": "MACD histogram -0.253% dari harga dan menyempit — momentum menipis"
         },
         {
           "param": "adx",
@@ -1078,17 +1113,17 @@
           "param": "bollinger",
           "domain": "volatilitas",
           "lapis": "inti",
-          "nilai": 0.419,
-          "arah": -0.13,
-          "ket": "Bollinger %B 0.42 dalam band · lebar band 3.7%"
+          "nilai": 0.389,
+          "arah": -0.18,
+          "ket": "Bollinger %B 0.39 dalam band · lebar band 3.7%"
         },
         {
           "param": "vwap",
           "domain": "aliran",
           "lapis": "inti",
-          "nilai": -0.12,
-          "arah": -0.16,
-          "ket": "harga di bawah VWAP-24j 49547.67 (-0.12%) — mengapung dekat nilai wajar intraday"
+          "nilai": -0.23,
+          "arah": -0.31,
+          "ket": "harga di bawah VWAP-24j 49547.24 (-0.23%) — mengapung dekat nilai wajar intraday"
         },
         {
           "param": "obv",
@@ -1110,25 +1145,25 @@
           "param": "pola",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": "bullish engulfing — jual habis ditelan beli, pembalikan intraday",
-          "arah": 0.7,
-          "ket": "pola lilin: bullish engulfing — jual habis ditelan beli, pembalikan intraday (badan 18% rentang lilin)"
+          "nilai": "hammer — ekor bawah panjang, harga rendah DITOLAK",
+          "arah": 0.45,
+          "ket": "pola lilin: hammer — ekor bawah panjang, harga rendah DITOLAK (badan 20% rentang lilin)"
         },
         {
           "param": "konsist",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": 14,
-          "arah": 0.22,
-          "ket": "14/24 lilin hijau — keseimbangan dua arah"
+          "nilai": 13,
+          "arah": 0.11,
+          "ket": "13/24 lilin hijau — keseimbangan dua arah"
         },
         {
           "param": "pivot",
           "domain": "tren",
           "lapis": "inti",
           "nilai": 49456.23,
-          "arah": 0.03,
-          "ket": "pivot klasik harian: P 49456.2 · R1 50711.5 · S1 48207.8 — harga antara P dan R1 — bias harian ke atas"
+          "arah": -0.02,
+          "ket": "pivot klasik harian: P 49456.2 · R1 50711.5 · S1 48207.8 — harga antara S1 dan P — bias harian ke bawah"
         },
         {
           "param": "relatif",
@@ -1136,23 +1171,23 @@
           "lapis": "inti",
           "nilai": 0,
           "arah": 0,
-          "ket": "kekuatan relatif 24 jam: LEBIH KUAT dari BTC 0.00% (koin -0.61% vs BTC -0.61%) — sekadar mengikuti pasar"
+          "ket": "kekuatan relatif 24 jam: LEBIH KUAT dari BTC 0.00% (koin -0.73% vs BTC -0.73%) — sekadar mengikuti pasar"
         },
         {
           "param": "funding",
           "domain": "derivatif",
           "lapis": "inti",
-          "nilai": 0.0025,
+          "nilai": 0.0026,
           "arah": 0,
-          "ket": "funding futures +0.0025% per interval — long membayar normal — tidak ada kerumunan ekstrem"
+          "ket": "funding futures +0.0026% per interval — long membayar normal — tidak ada kerumunan ekstrem"
         },
         {
           "param": "oi",
           "domain": "derivatif",
           "lapis": "inti",
-          "nilai": 1734.9,
+          "nilai": 1732.6,
           "arah": 0,
-          "ket": "open interest $1734.9 juta · Δ+0.36% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
+          "ket": "open interest $1732.6 juta · Δ-0.13% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
         },
         {
           "param": "ema1h",
@@ -1166,57 +1201,57 @@
           "param": "rsi1h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 52.5,
-          "arah": 0.11,
-          "ket": "RSI-14 52.5 — netral"
+          "nilai": 51.4,
+          "arah": 0.06,
+          "ket": "RSI-14 51.4 — netral"
         },
         {
           "param": "roc12",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.28,
-          "arah": 0.08,
-          "ket": "ROC-12j +0.28% — naik terukur"
+          "nilai": 0.16,
+          "arah": 0.05,
+          "ket": "ROC-12j +0.16% — naik terukur"
         },
         {
           "param": "roc48",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 5.86,
+          "nilai": 5.73,
           "arah": 0.94,
-          "ket": "ROC-48j +5.86% — naik terukur"
+          "ket": "ROC-48j +5.73% — naik terukur"
         },
         {
           "param": "stoch",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 23,
-          "arah": -0.37,
-          "ket": "Stoch %K 23 / %D 21 — tengah rentang · %K merangkak naik"
+          "nilai": 19.4,
+          "arah": -0.84,
+          "ket": "Stoch %K 19 / %D 20 — tengah rentang · %K menekun turun — PERPUTARAN %K baru"
         },
         {
           "param": "mfi",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 57.6,
-          "arah": 0.29,
+          "nilai": 57.8,
+          "arah": 0.3,
           "ket": "MFI-14 58 — arus masuk dominan"
         },
         {
           "param": "cci",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -32,
-          "arah": -0.2,
-          "ket": "CCI-20 -32 — di bawah rata statistik"
+          "nilai": -34,
+          "arah": -0.21,
+          "ket": "CCI-20 -34 — di bawah rata statistik"
         },
         {
           "param": "jarakEkstrem",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": -11.65,
+          "nilai": -11.44,
           "arah": 1,
-          "ket": "jarak 10 hari: −2.5% dari puncak / +14.1% dari lantai — ruang gerak dua arah masih lebar"
+          "ket": "jarak 10 hari: −2.6% dari puncak / +14.0% dari lantai — ruang gerak dua arah masih lebar"
         },
         {
           "param": "atrPctile",
@@ -1230,17 +1265,17 @@
           "param": "volZ",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 0.56,
-          "arah": 0.25,
-          "ket": "volume 24 jam +0.56σ dari rata 30 hari, taker-buy 53% — volume tenang"
+          "nilai": 0.57,
+          "arah": 0.26,
+          "ket": "volume 24 jam +0.57σ dari rata 30 hari, taker-buy 53% — volume tenang"
         },
         {
           "param": "bodyRatio",
           "domain": "momentum",
           "lapis": "observasi",
           "nilai": 0.33,
-          "arah": -0.25,
-          "ket": "rata badan lilin 33% rentang, 7/12 hijau — lilin ragu-ragu (sumbu panjang); arah mudah berubah pikiran"
+          "arah": -0.24,
+          "ket": "rata badan lilin 33% rentang, 6/12 hijau — lilin ragu-ragu (sumbu panjang); arah mudah berubah pikiran"
         },
         {
           "param": "ema4h",
@@ -1254,24 +1289,24 @@
           "param": "macd4h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.404,
+          "nilai": 0.397,
           "arah": 0.3,
-          "ket": "MACD 4h: histogram +0.404% harga — menyempit — momentum menipis; rangka waktu besar bullish"
+          "ket": "MACD 4h: histogram +0.397% harga — menyempit — momentum menipis; rangka waktu besar bullish"
         },
         {
           "param": "rsi4h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 62.3,
-          "arah": 0.56,
-          "ket": "RSI-14 62.3 — momentum pembeli dominan"
+          "nilai": 61.8,
+          "arah": 0.54,
+          "ket": "RSI-14 61.8 — momentum pembeli dominan"
         },
         {
           "param": "bb4h",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 0.775,
-          "arah": 0.44,
+          "nilai": 0.766,
+          "arah": 0.42,
           "ket": "Bollinger %B 4h 0.77 dalam band · lebar band 11.8%"
         },
         {
@@ -1294,7 +1329,7 @@
           "param": "atrRatio",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 2.07,
+          "nilai": 2.06,
           "arah": 0,
           "ket": "ATR 4h ≈ 1.90% vs 1h 0.92% (2.1×) — volatilitas membesar di rangka waktu besar"
         },
@@ -1310,17 +1345,17 @@
           "param": "fundTren",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 0.0017,
-          "arah": -0.01,
-          "ket": "funding MEMANAS (+0.0017% vs rata3) — tingkat keanggotaan kerumunan stabil"
+          "nilai": 0.0018,
+          "arah": -0.02,
+          "ket": "funding MEMANAS (+0.0018% vs rata3) — tingkat keanggotaan kerumunan stabil"
         },
         {
           "param": "bukuImbalans",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.037,
-          "arah": 0.06,
-          "ket": "buku 1%: BID menumpuk 4% (imbalance +0.04) — buku seimbang — arah dari aliran, bukan tumpukan"
+          "nilai": -0.072,
+          "arah": -0.12,
+          "ket": "buku 1%: ASK menumpuk 7% (imbalance -0.07) — buku seimbang — arah dari aliran, bukan tumpukan"
         },
         {
           "param": "bukuSpread",
@@ -1334,33 +1369,33 @@
           "param": "bukuKedalaman",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 1.08,
-          "arah": 0.06,
-          "ket": "kedalaman 50 level: $199rb bid vs $185rb ask (rasio 1.08) — kedalaman berimbang"
+          "nilai": 0.87,
+          "arah": -0.11,
+          "ket": "kedalaman 50 level: $239rb bid vs $276rb ask (rasio 0.87) — kedalaman berimbang"
         },
         {
           "param": "bukuDinding",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 49465.6,
-          "arah": 0.35,
-          "ket": "dinding terbesar DI SISI BID $72rb di 49465.60 (0.02% dari mid) — dinding dekat: magnet pergerakan jangka pendek"
+          "nilai": 49437.1,
+          "arah": -0.35,
+          "ket": "dinding terbesar DI SISI ASK $57rb di 49437.10 (0.03% dari mid) — dinding dekat: magnet pergerakan jangka pendek"
         },
         {
           "param": "persenChg",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": -0.67,
+          "nilai": -0.71,
           "arah": -0.08,
-          "ket": "perubahan 24j -0.67% — persentil 58 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.00%"
+          "ket": "perubahan 24j -0.71% — persentil 59 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.06%"
         },
         {
           "param": "persenVol",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": 9281,
+          "nilai": 9140.5,
           "arah": 0,
-          "ket": "volume swap 24j $9281.0jt — persentil 100 dari kawasan (pusat perhatian dana hari ini)"
+          "ket": "volume swap 24j $9140.5jt — persentil 100 dari kawasan (pusat perhatian dana hari ini)"
         },
         {
           "param": "sesi",
@@ -1398,39 +1433,39 @@
           "param": "rsi1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 48,
-          "arah": -0.09,
-          "ket": "RSI-14 harian 48.0 — netral"
+          "nilai": 47.9,
+          "arah": -0.1,
+          "ket": "RSI-14 harian 47.9 — netral"
         },
         {
           "param": "macd1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 2.349,
+          "nilai": 2.346,
           "arah": 1,
-          "ket": "MACD harian: histogram +2.349% harga — momentum harian bullish; rangka waktu besar ikut bicara"
+          "ket": "MACD harian: histogram +2.346% harga — momentum harian bullish; rangka waktu besar ikut bicara"
         },
         {
           "param": "donchian30d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 40.4,
-          "arah": -0.15,
+          "nilai": 40.1,
+          "arah": -0.16,
           "ket": "posisi 40% rentang 30 hari (Donchian) — tengah rentang"
         },
         {
           "param": "jarak90d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 58.82,
+          "nilai": 59.07,
           "arah": -1,
-          "ket": "kuartalan: −76.3% dari puncak 90 hari / +17.5% dari lantai — ruang dua arah lebar dalam skala kuartal"
+          "ket": "kuartalan: −76.5% dari puncak 90 hari / +17.4% dari lantai — ruang dua arah lebar dalam skala kuartal"
         },
         {
           "param": "momen30d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -18.17,
+          "nilai": -18.24,
           "arah": -0.9,
           "ket": "momentum bulanan 30 hari -18.2% — langkah bulanan normal"
         },
@@ -1454,17 +1489,17 @@
           "param": "basisPct",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.064,
-          "arah": -0.06,
-          "ket": "basis perp-vs-spot -0.064% — basis normal"
+          "nilai": -0.052,
+          "arah": -0.05,
+          "ket": "basis perp-vs-spot -0.052% — basis normal"
         },
         {
           "param": "jamFunding",
           "domain": "kalender",
           "lapis": "observasi",
-          "nilai": 15.71,
+          "nilai": 15.49,
           "arah": 0,
-          "ket": "15.7 jam menuju pembayaran funding berikutnya — jarak funding normal"
+          "ket": "15.5 jam menuju pembayaran funding berikutnya — jarak funding normal"
         },
         {
           "param": "fundVsBtc",
@@ -1478,17 +1513,17 @@
           "param": "lsAkun",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 1.41,
-          "arah": -0.03,
-          "ket": "rasio akun long/short 1.41 (OKX swap BTC) — akun long lebih ramai"
+          "nilai": 1.43,
+          "arah": -0.04,
+          "ket": "rasio akun long/short 1.43 (OKX swap BTC) — akun long lebih ramai"
         },
         {
           "param": "lsTren",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.95,
+          "nilai": -0.94,
           "arah": 0.4,
-          "ket": "kerumunan akun MELEBUR (Δrasio -0.95 sejak 48 jam) — posisi dibongkar cepat: pasar membersihkan kerumunan"
+          "ket": "kerumunan akun MELEBUR (Δrasio -0.94 sejak 48 jam) — posisi dibongkar cepat: pasar membersihkan kerumunan"
         },
         {
           "param": "lsTaker",
@@ -1502,9 +1537,9 @@
           "param": "bukuGradien",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.075,
-          "arah": 0.13,
-          "ket": "gradien buku: distribusi merata — bid depan 29% vs ask depan 22% dari massa 1%"
+          "nilai": -0.302,
+          "arah": -0.54,
+          "ket": "gradien buku: likuiditas ask MENGUMPUL di depan (gerbang jual rapat) — bid depan 10% vs ask depan 40% dari massa 1%"
         },
         {
           "param": "garchSigma",
@@ -1534,7 +1569,7 @@
           "param": "pocJarak",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 0.28,
+          "nilai": 0.4,
           "arah": 0.3,
           "ket": "POC volume 48 jam 49629.41 (di atas harga — magnet tarik naik)"
         },
@@ -1542,9 +1577,9 @@
           "param": "mcPnaik",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 60.9,
-          "arah": 0.26,
-          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 61% — distribusi condong naik"
+          "nilai": 55.9,
+          "arah": 0.14,
+          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 56% — distribusi condong naik"
         },
         {
           "param": "ixFundingOI",
@@ -1558,9 +1593,9 @@
           "param": "ixVolAtr",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.253,
-          "arah": 0.25,
-          "ket": "volume×rezim-ATR: 0.253 × persentil 0.46 — volume dibaca di rezim volatilitas normal"
+          "nilai": 0.26,
+          "arah": 0.26,
+          "ket": "volume×rezim-ATR: 0.26 × persentil 0.46 — volume dibaca di rezim volatilitas normal"
         },
         {
           "param": "ixTrenFunding",
@@ -1574,17 +1609,17 @@
           "param": "ixBukuTren",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.024,
-          "arah": 0.02,
-          "ket": "buku×tren1h: 0.059×0.333 — buku tak memihak"
+          "nilai": -0.046,
+          "arah": -0.05,
+          "ket": "buku×tren1h: -0.116×0.333 — buku tak memihak"
         },
         {
           "param": "ixDonchianVol",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": -0.043,
+          "nilai": -0.045,
           "arah": -0.04,
-          "ket": "breakout×volume: donchian -0.154 × volZ 0.253 — konfirmasi tipis"
+          "ket": "breakout×volume: donchian -0.158 × volZ 0.26 — konfirmasi tipis"
         },
         {
           "param": "ixFlowTren",
@@ -1598,37 +1633,41 @@
     },
     {
       "simbol": "ETH",
-      "harga": 1577.53,
+      "harga": 1576.24,
       "rezim": "NAIK",
       "atrPct": 0.97,
-      "fundingPct": 0.0018,
-      "oiJuta": 1086.2,
-      "oiDeltaPct": 0.09,
+      "fundingPct": 0.002,
+      "oiJuta": 1085.3,
+      "oiDeltaPct": -0.08,
       "jumlahParam": 67,
       "konsensus": {
         "momentum": {
-          "arah": 0.21,
-          "bicara": 10
-        },
-        "aliran": {
-          "arah": 0.38,
-          "bicara": 3
+          "arah": 0.17,
+          "bicara": 11
         },
         "tren": {
           "arah": 0.41,
           "bicara": 9
         },
+        "aliran": {
+          "arah": 0.47,
+          "bicara": 2
+        },
         "volatilitas": {
-          "arah": 0.32,
+          "arah": 0.33,
           "bicara": 2
         },
         "mikrostruktur": {
-          "arah": 0.01,
+          "arah": 0.41,
           "bicara": 3
         },
         "derivatif": {
           "arah": 0.11,
           "bicara": 2
+        },
+        "interaksi": {
+          "arah": 0.15,
+          "bicara": 1
         }
       },
       "params": [
@@ -1636,33 +1675,33 @@
           "param": "macd",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": -0.137,
+          "nilai": -0.142,
           "arah": -0.98,
-          "ket": "MACD histogram -0.137% dari harga dan menyempit — momentum menipis"
+          "ket": "MACD histogram -0.142% dari harga dan menyempit — momentum menipis"
         },
         {
           "param": "adx",
           "domain": "tren",
           "lapis": "inti",
-          "nilai": 28.3,
-          "arah": 0.04,
+          "nilai": 28.4,
+          "arah": 0.06,
           "ket": "ADX 28 — trend kuat · +DI 26 vs −DI 24 (pembeli mengendalikan arah)"
         },
         {
           "param": "bollinger",
           "domain": "volatilitas",
           "lapis": "inti",
-          "nilai": 0.498,
-          "arah": 0,
-          "ket": "Bollinger %B 0.50 dalam band · lebar band 4.5%"
+          "nilai": 0.481,
+          "arah": -0.03,
+          "ket": "Bollinger %B 0.48 dalam band · lebar band 4.5%"
         },
         {
           "param": "vwap",
           "domain": "aliran",
           "lapis": "inti",
-          "nilai": 0.15,
-          "arah": 0.2,
-          "ket": "harga di atas VWAP-24j 1575.237 (+0.15%) — mengapung dekat nilai wajar intraday"
+          "nilai": 0.06,
+          "arah": 0.09,
+          "ket": "harga di atas VWAP-24j 1575.239 (+0.06%) — mengapung dekat nilai wajar intraday"
         },
         {
           "param": "obv",
@@ -1686,7 +1725,7 @@
           "lapis": "inti",
           "nilai": "bullish engulfing — jual habis ditelan beli, pembalikan intraday",
           "arah": 0.7,
-          "ket": "pola lilin: bullish engulfing — jual habis ditelan beli, pembalikan intraday (badan 49% rentang lilin)"
+          "ket": "pola lilin: bullish engulfing — jual habis ditelan beli, pembalikan intraday (badan 24% rentang lilin)"
         },
         {
           "param": "konsist",
@@ -1701,32 +1740,32 @@
           "domain": "tren",
           "lapis": "inti",
           "nilai": 1575.503,
-          "arah": 0.04,
+          "arah": 0.01,
           "ket": "pivot klasik harian: P 1575.50 · R1 1624.61 · S1 1525.28 — harga antara P dan R1 — bias harian ke atas"
         },
         {
           "param": "relatif",
           "domain": "relatif",
           "lapis": "inti",
-          "nilai": 0.31,
+          "nilai": 0.34,
           "arah": 0.06,
-          "ket": "kekuatan relatif 24 jam: LEBIH KUAT dari BTC 0.31% (koin -0.30% vs BTC -0.61%) — sekadar mengikuti pasar"
+          "ket": "kekuatan relatif 24 jam: LEBIH KUAT dari BTC 0.34% (koin -0.38% vs BTC -0.73%) — sekadar mengikuti pasar"
         },
         {
           "param": "funding",
           "domain": "derivatif",
           "lapis": "inti",
-          "nilai": 0.0018,
+          "nilai": 0.002,
           "arah": 0,
-          "ket": "funding futures +0.0018% per interval — long membayar normal — tidak ada kerumunan ekstrem"
+          "ket": "funding futures +0.0020% per interval — long membayar normal — tidak ada kerumunan ekstrem"
         },
         {
           "param": "oi",
           "domain": "derivatif",
           "lapis": "inti",
-          "nilai": 1086.2,
+          "nilai": 1085.3,
           "arah": 0,
-          "ket": "open interest $1086.2 juta · Δ+0.09% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
+          "ket": "open interest $1085.3 juta · Δ-0.08% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
         },
         {
           "param": "ema1h",
@@ -1740,39 +1779,39 @@
           "param": "rsi1h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 51.7,
-          "arah": 0.08,
-          "ket": "RSI-14 51.7 — netral"
+          "nilai": 51.1,
+          "arah": 0.05,
+          "ket": "RSI-14 51.1 — netral"
         },
         {
           "param": "roc12",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.86,
-          "arah": 0.25,
-          "ket": "ROC-12j +0.86% — naik terukur"
+          "nilai": 0.78,
+          "arah": 0.23,
+          "ket": "ROC-12j +0.78% — naik terukur"
         },
         {
           "param": "roc48",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 4.98,
+          "nilai": 4.89,
           "arah": 0.9,
-          "ket": "ROC-48j +4.98% — naik terukur"
+          "ket": "ROC-48j +4.89% — naik terukur"
         },
         {
           "param": "stoch",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 29.3,
-          "arah": -0.23,
-          "ket": "Stoch %K 29 / %D 27 — tengah rentang · %K merangkak naik — PERPUTARAN %K baru"
+          "nilai": 27.5,
+          "arah": -0.28,
+          "ket": "Stoch %K 27 / %D 26 — tengah rentang · %K merangkak naik — PERPUTARAN %K baru"
         },
         {
           "param": "mfi",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 66.3,
+          "nilai": 66.5,
           "arah": 0.63,
           "ket": "MFI-14 66 — arus masuk dominan"
         },
@@ -1788,9 +1827,9 @@
           "param": "jarakEkstrem",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": -14.25,
+          "nilai": -14.1,
           "arah": 1,
-          "ket": "jarak 10 hari: −3.1% dari puncak / +17.3% dari lantai — ruang gerak dua arah masih lebar"
+          "ket": "jarak 10 hari: −3.1% dari puncak / +17.2% dari lantai — ruang gerak dua arah masih lebar"
         },
         {
           "param": "atrPctile",
@@ -1798,23 +1837,23 @@
           "lapis": "observasi",
           "nilai": 0.37,
           "arah": 0,
-          "ket": "ATR14 0.99% harga — persentil 37 dari ~35 pengukuran 10 hari: volatilitas normal"
+          "ket": "ATR14 1.00% harga — persentil 37 dari ~35 pengukuran 10 hari: volatilitas normal"
         },
         {
           "param": "volZ",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 0.26,
-          "arah": 0.12,
-          "ket": "volume 24 jam +0.26σ dari rata 30 hari, taker-buy 50% — volume tenang"
+          "nilai": 0.28,
+          "arah": 0.13,
+          "ket": "volume 24 jam +0.28σ dari rata 30 hari, taker-buy 50% — volume tenang"
         },
         {
           "param": "bodyRatio",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.39,
-          "arah": -0.12,
-          "ket": "rata badan lilin 39% rentang, 6/12 hijau — lilin normal"
+          "nilai": 0.37,
+          "arah": -0.17,
+          "ket": "rata badan lilin 37% rentang, 6/12 hijau — lilin normal"
         },
         {
           "param": "ema4h",
@@ -1828,25 +1867,25 @@
           "param": "macd4h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.291,
+          "nilai": 0.286,
           "arah": 0.3,
-          "ket": "MACD 4h: histogram +0.291% harga — menyempit — momentum menipis; rangka waktu besar bullish"
+          "ket": "MACD 4h: histogram +0.286% harga — menyempit — momentum menipis; rangka waktu besar bullish"
         },
         {
           "param": "rsi4h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 58.8,
-          "arah": 0.4,
-          "ket": "RSI-14 58.8 — momentum pembeli dominan"
+          "nilai": 58.5,
+          "arah": 0.38,
+          "ket": "RSI-14 58.5 — momentum pembeli dominan"
         },
         {
           "param": "bb4h",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 0.752,
-          "arah": 0.4,
-          "ket": "Bollinger %B 4h 0.75 dalam band · lebar band 9.6%"
+          "nilai": 0.744,
+          "arah": 0.39,
+          "ket": "Bollinger %B 4h 0.74 dalam band · lebar band 9.5%"
         },
         {
           "param": "swing4h",
@@ -1868,9 +1907,9 @@
           "param": "atrRatio",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 2.1,
+          "nilai": 2.08,
           "arah": 0,
-          "ket": "ATR 4h ≈ 2.08% vs 1h 0.99% (2.1×) — volatilitas membesar di rangka waktu besar"
+          "ket": "ATR 4h ≈ 2.08% vs 1h 1.00% (2.1×) — volatilitas membesar di rangka waktu besar"
         },
         {
           "param": "fundRata3",
@@ -1884,17 +1923,17 @@
           "param": "fundTren",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 0.0009,
+          "nilai": 0.0012,
           "arah": -0.01,
-          "ket": "funding MEMANAS (+0.0009% vs rata3) — tingkat keanggotaan kerumunan stabil"
+          "ket": "funding MEMANAS (+0.0012% vs rata3) — tingkat keanggotaan kerumunan stabil"
         },
         {
           "param": "bukuImbalans",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.107,
-          "arah": 0.17,
-          "ket": "buku 1%: BID menumpuk 11% (imbalance +0.11) — buku seimbang — arah dari aliran, bukan tumpukan"
+          "nilai": 0.238,
+          "arah": 0.38,
+          "ket": "buku 1%: BID menumpuk 24% (imbalance +0.24) — beli sedikit unggul"
         },
         {
           "param": "bukuSpread",
@@ -1908,33 +1947,33 @@
           "param": "bukuKedalaman",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 1.24,
-          "arah": 0.19,
-          "ket": "kedalaman 50 level: $355rb bid vs $286rb ask (rasio 1.24) — kedalaman berimbang"
+          "nilai": 1.62,
+          "arah": 0.5,
+          "ket": "kedalaman 50 level: $527rb bid vs $324rb ask (rasio 1.62) — amunisi beli jauh lebih tebal"
         },
         {
           "param": "bukuDinding",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 1578.03,
-          "arah": -0.35,
-          "ket": "dinding terbesar DI SISI ASK $46rb di 1578.030 (0.04% dari mid) — dinding dekat: magnet pergerakan jangka pendek"
+          "nilai": 1575.07,
+          "arah": 0.35,
+          "ket": "dinding terbesar DI SISI BID $89rb di 1575.070 (0.05% dari mid) — dinding dekat: magnet pergerakan jangka pendek"
         },
         {
           "param": "persenChg",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": -0.57,
-          "arah": -0.07,
-          "ket": "perubahan 24j -0.57% — persentil 61 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.00%"
+          "nilai": -0.44,
+          "arah": -0.05,
+          "ket": "perubahan 24j -0.44% — persentil 67 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.06%"
         },
         {
           "param": "persenVol",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": 6939.5,
+          "nilai": 6861.2,
           "arah": 0,
-          "ket": "volume swap 24j $6939.5jt — persentil 100 dari kawasan (pusat perhatian dana hari ini)"
+          "ket": "volume swap 24j $6861.2jt — persentil 100 dari kawasan (pusat perhatian dana hari ini)"
         },
         {
           "param": "sesi",
@@ -1972,23 +2011,23 @@
           "param": "rsi1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 52.3,
+          "nilai": 52.2,
           "arah": 0.1,
-          "ket": "RSI-14 harian 52.3 — netral"
+          "ket": "RSI-14 harian 52.2 — netral"
         },
         {
           "param": "macd1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 2.014,
+          "nilai": 2.01,
           "arah": 1,
-          "ket": "MACD harian: histogram +2.014% harga — momentum harian bullish; rangka waktu besar ikut bicara"
+          "ket": "MACD harian: histogram +2.01% harga — momentum harian bullish; rangka waktu besar ikut bicara"
         },
         {
           "param": "donchian30d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 65.3,
+          "nilai": 65,
           "arah": 0.24,
           "ket": "posisi 65% rentang 30 hari (Donchian) — kawasan atas rentang: kekuatan berlanjut"
         },
@@ -1996,17 +2035,17 @@
           "param": "jarak90d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 54.87,
+          "nilai": 55.11,
           "arah": -1,
-          "ket": "kuartalan: −76.1% dari puncak 90 hari / +21.2% dari lantai — ruang dua arah lebar dalam skala kuartal"
+          "ket": "kuartalan: −76.2% dari puncak 90 hari / +21.1% dari lantai — ruang dua arah lebar dalam skala kuartal"
         },
         {
           "param": "momen30d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -6.8,
+          "nilai": -6.89,
           "arah": -0.5,
-          "ket": "momentum bulanan 30 hari -6.8% — langkah bulanan normal"
+          "ket": "momentum bulanan 30 hari -6.9% — langkah bulanan normal"
         },
         {
           "param": "streak1d",
@@ -2028,41 +2067,41 @@
           "param": "basisPct",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.051,
-          "arah": -0.05,
-          "ket": "basis perp-vs-spot -0.051% — basis normal"
+          "nilai": -0.065,
+          "arah": -0.06,
+          "ket": "basis perp-vs-spot -0.065% — basis normal"
         },
         {
           "param": "jamFunding",
           "domain": "kalender",
           "lapis": "observasi",
-          "nilai": 15.71,
+          "nilai": 15.49,
           "arah": 0,
-          "ket": "15.7 jam menuju pembayaran funding berikutnya — jarak funding normal"
+          "ket": "15.5 jam menuju pembayaran funding berikutnya — jarak funding normal"
         },
         {
           "param": "fundVsBtc",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.0007,
+          "nilai": -0.0006,
           "arah": 0,
-          "ket": "funding relatif vs BTC -0.0007% — sejajar suhu pasar"
+          "ket": "funding relatif vs BTC -0.0006% — sejajar suhu pasar"
         },
         {
           "param": "lsAkun",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 1.88,
-          "arah": -0.17,
-          "ket": "rasio akun long/short 1.88 (OKX swap ETH) — akun long lebih ramai"
+          "nilai": 1.91,
+          "arah": -0.18,
+          "ket": "rasio akun long/short 1.91 (OKX swap ETH) — akun long lebih ramai"
         },
         {
           "param": "lsTren",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -1.01,
+          "nilai": -1.04,
           "arah": 0.4,
-          "ket": "kerumunan akun MELEBUR (Δrasio -1.01 sejak 48 jam) — posisi dibongkar cepat: pasar membersihkan kerumunan"
+          "ket": "kerumunan akun MELEBUR (Δrasio -1.04 sejak 48 jam) — posisi dibongkar cepat: pasar membersihkan kerumunan"
         },
         {
           "param": "lsTaker",
@@ -2076,9 +2115,9 @@
           "param": "bukuGradien",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": -0.065,
-          "arah": -0.12,
-          "ket": "gradien buku: distribusi merata — bid depan 8% vs ask depan 14% dari massa 1%"
+          "nilai": -0.024,
+          "arah": -0.04,
+          "ket": "gradien buku: distribusi merata — bid depan 4% vs ask depan 7% dari massa 1%"
         },
         {
           "param": "garchSigma",
@@ -2108,7 +2147,7 @@
           "param": "pocJarak",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 0.29,
+          "nilai": 0.37,
           "arah": 0.3,
           "ket": "POC volume 48 jam 1582.146 (di atas harga — magnet tarik naik)"
         },
@@ -2116,9 +2155,9 @@
           "param": "mcPnaik",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 60.2,
-          "arah": 0.24,
-          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 60% — distribusi condong naik"
+          "nilai": 61.3,
+          "arah": 0.27,
+          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 61% — distribusi condong naik"
         },
         {
           "param": "ixFundingOI",
@@ -2132,9 +2171,9 @@
           "param": "ixVolAtr",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.117,
-          "arah": 0.12,
-          "ket": "volume×rezim-ATR: 0.117 × persentil 0.37 — volume dibaca di rezim volatilitas normal"
+          "nilai": 0.126,
+          "arah": 0.13,
+          "ket": "volume×rezim-ATR: 0.126 × persentil 0.37 — volume dibaca di rezim volatilitas normal"
         },
         {
           "param": "ixTrenFunding",
@@ -2148,17 +2187,17 @@
           "param": "ixBukuTren",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.069,
-          "arah": 0.07,
-          "ket": "buku×tren1h: 0.172×0.333 — buku tak memihak"
+          "nilai": 0.152,
+          "arah": 0.15,
+          "ket": "buku×tren1h: 0.381×0.333 — buku tak memihak"
         },
         {
           "param": "ixDonchianVol",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.032,
+          "nilai": 0.033,
           "arah": 0.03,
-          "ket": "breakout×volume: donchian 0.245 × volZ 0.117 — konfirmasi tipis"
+          "ket": "breakout×volume: donchian 0.24 × volZ 0.126 — konfirmasi tipis"
         },
         {
           "param": "ixFlowTren",
@@ -2172,33 +2211,33 @@
     },
     {
       "simbol": "SOL",
-      "harga": 61.12,
+      "harga": 60.94,
       "rezim": "NAIK",
       "atrPct": 0.87,
-      "fundingPct": -0.0013,
-      "oiJuta": 176,
-      "oiDeltaPct": 0.4,
+      "fundingPct": -0.0014,
+      "oiJuta": 175.3,
+      "oiDeltaPct": -0.37,
       "jumlahParam": 67,
       "konsensus": {
         "momentum": {
-          "arah": 0.06,
+          "arah": -0.1,
           "bicara": 11
         },
         "tren": {
-          "arah": 0.36,
-          "bicara": 9
+          "arah": 0.21,
+          "bicara": 10
         },
         "volatilitas": {
-          "arah": 0.09,
+          "arah": 0.02,
           "bicara": 3
         },
         "aliran": {
-          "arah": -0.15,
+          "arah": -0.23,
           "bicara": 3
         },
         "mikrostruktur": {
-          "arah": -0.1,
-          "bicara": 2
+          "arah": -0.35,
+          "bicara": 1
         },
         "derivatif": {
           "arah": 0.03,
@@ -2210,9 +2249,9 @@
           "param": "macd",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": -0.264,
+          "nilai": -0.284,
           "arah": -1,
-          "ket": "MACD histogram -0.264% dari harga dan menyempit — momentum menipis"
+          "ket": "MACD histogram -0.284% dari harga dan menyempit — momentum menipis"
         },
         {
           "param": "adx",
@@ -2226,17 +2265,17 @@
           "param": "bollinger",
           "domain": "volatilitas",
           "lapis": "inti",
-          "nilai": 0.297,
-          "arah": -0.33,
-          "ket": "Bollinger %B 0.30 dalam band · lebar band 3.4%"
+          "nilai": 0.219,
+          "arah": -0.45,
+          "ket": "Bollinger %B 0.22 dalam band · lebar band 3.4%"
         },
         {
           "param": "vwap",
           "domain": "aliran",
           "lapis": "inti",
-          "nilai": -0.34,
-          "arah": -0.44,
-          "ket": "harga di bawah VWAP-24j 61.32899 (-0.34%) — mengapung dekat nilai wajar intraday"
+          "nilai": -0.63,
+          "arah": -0.71,
+          "ket": "harga di bawah VWAP-24j 61.32740 (-0.63%) — mengapung dekat nilai wajar intraday"
         },
         {
           "param": "obv",
@@ -2258,49 +2297,49 @@
           "param": "pola",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": "bullish engulfing — jual habis ditelan beli, pembalikan intraday",
-          "arah": 0.7,
-          "ket": "pola lilin: bullish engulfing — jual habis ditelan beli, pembalikan intraday (badan 45% rentang lilin)"
+          "nilai": "tanpa pola menonjol — lilin biasa",
+          "arah": 0,
+          "ket": "pola lilin: tanpa pola menonjol — lilin biasa (badan 17% rentang lilin)"
         },
         {
           "param": "konsist",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": 14,
-          "arah": 0.22,
-          "ket": "14/24 lilin hijau — keseimbangan dua arah"
+          "nilai": 13,
+          "arah": 0.11,
+          "ket": "13/24 lilin hijau — keseimbangan dua arah"
         },
         {
           "param": "pivot",
           "domain": "tren",
           "lapis": "inti",
           "nilai": 61.09,
-          "arah": 0.02,
-          "ket": "pivot klasik harian: P 61.0900 · R1 62.5900 · S1 59.4900 — harga antara P dan R1 — bias harian ke atas"
+          "arah": -0.1,
+          "ket": "pivot klasik harian: P 61.0900 · R1 62.5900 · S1 59.4900 — harga antara S1 dan P — bias harian ke bawah"
         },
         {
           "param": "relatif",
           "domain": "relatif",
           "lapis": "inti",
-          "nilai": -0.02,
-          "arah": 0,
-          "ket": "kekuatan relatif 24 jam: LEBIH LEMAH dari BTC 0.02% (koin -0.63% vs BTC -0.61%) — sekadar mengikuti pasar"
+          "nilai": -0.2,
+          "arah": -0.04,
+          "ket": "kekuatan relatif 24 jam: LEBIH LEMAH dari BTC 0.20% (koin -0.93% vs BTC -0.73%) — sekadar mengikuti pasar"
         },
         {
           "param": "funding",
           "domain": "derivatif",
           "lapis": "inti",
-          "nilai": -0.0013,
+          "nilai": -0.0014,
           "arah": 0,
-          "ket": "funding futures -0.0013% per interval — short membayar — bearish tidak ramai"
+          "ket": "funding futures -0.0014% per interval — short membayar — bearish tidak ramai"
         },
         {
           "param": "oi",
           "domain": "derivatif",
           "lapis": "inti",
-          "nilai": 176,
+          "nilai": 175.3,
           "arah": 0,
-          "ket": "open interest $176.0 juta · Δ+0.40% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
+          "ket": "open interest $175.3 juta · Δ-0.37% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
         },
         {
           "param": "ema1h",
@@ -2314,57 +2353,57 @@
           "param": "rsi1h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 48.1,
-          "arah": -0.09,
-          "ket": "RSI-14 48.1 — netral"
+          "nilai": 45.4,
+          "arah": -0.21,
+          "ket": "RSI-14 45.4 — netral"
         },
         {
           "param": "roc12",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -0.37,
-          "arah": -0.11,
-          "ket": "ROC-12j -0.37% — turun terukur"
+          "nilai": -0.67,
+          "arah": -0.2,
+          "ket": "ROC-12j -0.67% — turun terukur"
         },
         {
           "param": "roc48",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 4.28,
-          "arah": 0.86,
-          "ket": "ROC-48j +4.28% — naik terukur"
+          "nilai": 3.98,
+          "arah": 0.83,
+          "ket": "ROC-48j +3.98% — naik terukur"
         },
         {
           "param": "stoch",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 24.9,
-          "arah": -0.33,
-          "ket": "Stoch %K 25 / %D 16 — tengah rentang · %K merangkak naik"
+          "nilai": 16.3,
+          "arah": -0.51,
+          "ket": "Stoch %K 16 / %D 13 — tengah rentang · %K menekun turun"
         },
         {
           "param": "mfi",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 58,
-          "arah": 0.31,
+          "nilai": 58.2,
+          "arah": 0.32,
           "ket": "MFI-14 58 — arus masuk dominan"
         },
         {
           "param": "cci",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -79,
-          "arah": -0.49,
-          "ket": "CCI-20 -79 — di bawah rata statistik"
+          "nilai": -87,
+          "arah": -0.54,
+          "ket": "CCI-20 -87 — di bawah rata statistik"
         },
         {
           "param": "jarakEkstrem",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": -10.77,
+          "nilai": -10.21,
           "arah": 1,
-          "ket": "jarak 10 hari: −2.6% dari puncak / +13.3% dari lantai — ruang gerak dua arah masih lebar"
+          "ket": "jarak 10 hari: −2.9% dari puncak / +13.1% dari lantai — ruang gerak dua arah masih lebar"
         },
         {
           "param": "atrPctile",
@@ -2378,49 +2417,49 @@
           "param": "volZ",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 0.05,
-          "arah": 0.02,
-          "ket": "volume 24 jam +0.05σ dari rata 30 hari, taker-buy 52% — volume tenang"
+          "nilai": 0.07,
+          "arah": 0.03,
+          "ket": "volume 24 jam +0.07σ dari rata 30 hari, taker-buy 52% — volume tenang"
         },
         {
           "param": "bodyRatio",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.35,
-          "arah": -0.19,
-          "ket": "rata badan lilin 35% rentang, 7/12 hijau — lilin normal"
+          "nilai": 0.33,
+          "arah": -0.24,
+          "ket": "rata badan lilin 33% rentang, 6/12 hijau — lilin ragu-ragu (sumbu panjang); arah mudah berubah pikiran"
         },
         {
           "param": "ema4h",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 1,
-          "arah": 1,
-          "ket": "EMA-align 4h skor 1.00 (−1..+1) — susunan bullish penuh (harga>EMA9>EMA21>EMA50)"
+          "nilai": 0.33,
+          "arah": 0.33,
+          "ket": "EMA-align 4h skor 0.33 (−1..+1) — susunan campur, tren belum sepakat"
         },
         {
           "param": "macd4h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.301,
+          "nilai": 0.283,
           "arah": 0.3,
-          "ket": "MACD 4h: histogram +0.301% harga — menyempit — momentum menipis; rangka waktu besar bullish"
+          "ket": "MACD 4h: histogram +0.283% harga — menyempit — momentum menipis; rangka waktu besar bullish"
         },
         {
           "param": "rsi4h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 57.7,
-          "arah": 0.35,
-          "ket": "RSI-14 57.7 — momentum pembeli dominan"
+          "nilai": 56.5,
+          "arah": 0.3,
+          "ket": "RSI-14 56.5 — momentum pembeli dominan"
         },
         {
           "param": "bb4h",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 0.723,
-          "arah": 0.36,
-          "ket": "Bollinger %B 4h 0.72 dalam band · lebar band 9.3%"
+          "nilai": 0.693,
+          "arah": 0.31,
+          "ket": "Bollinger %B 4h 0.69 dalam band · lebar band 9.2%"
         },
         {
           "param": "swing4h",
@@ -2434,9 +2473,9 @@
           "param": "sejajar4h",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 1.33,
-          "arah": 0.67,
-          "ket": "1h+0.33 vs 4h+1.00 — SEJAJAR satu arah: sinyal berbobot"
+          "nilai": 0.67,
+          "arah": 0.33,
+          "ket": "1h+0.33 vs 4h+0.33 — SEJAJAR satu arah: sinyal berbobot"
         },
         {
           "param": "atrRatio",
@@ -2444,7 +2483,7 @@
           "lapis": "observasi",
           "nilai": 2.13,
           "arah": 0,
-          "ket": "ATR 4h ≈ 1.90% vs 1h 0.89% (2.1×) — volatilitas membesar di rangka waktu besar"
+          "ket": "ATR 4h ≈ 1.91% vs 1h 0.89% (2.1×) — volatilitas membesar di rangka waktu besar"
         },
         {
           "param": "fundRata3",
@@ -2458,17 +2497,17 @@
           "param": "fundTren",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.004,
+          "nilai": -0.0041,
           "arah": 0.04,
-          "ket": "funding MENDINGIN (-0.0040% vs rata3) — tingkat keanggotaan kerumunan stabil"
+          "ket": "funding MENDINGIN (-0.0041% vs rata3) — tingkat keanggotaan kerumunan stabil"
         },
         {
           "param": "bukuImbalans",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.09,
-          "arah": 0.14,
-          "ket": "buku 1%: BID menumpuk 9% (imbalance +0.09) — buku seimbang — arah dari aliran, bukan tumpukan"
+          "nilai": -0.034,
+          "arah": -0.06,
+          "ket": "buku 1%: ASK menumpuk 3% (imbalance -0.03) — buku seimbang — arah dari aliran, bukan tumpukan"
         },
         {
           "param": "bukuSpread",
@@ -2482,17 +2521,17 @@
           "param": "bukuKedalaman",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 1.2,
-          "arah": 0.16,
-          "ket": "kedalaman 50 level: $817rb bid vs $682rb ask (rasio 1.20) — kedalaman berimbang"
+          "nilai": 0.93,
+          "arah": -0.05,
+          "ket": "kedalaman 50 level: $884rb bid vs $947rb ask (rasio 0.93) — kedalaman berimbang"
         },
         {
           "param": "bukuDinding",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 61.44,
+          "nilai": 61.43,
           "arah": -0.35,
-          "ket": "dinding terbesar DI SISI ASK $187rb di 61.44000 (0.55% dari mid) — dinding jauh: penjaga, bukan magnet"
+          "ket": "dinding terbesar DI SISI ASK $291rb di 61.43000 (0.81% dari mid) — dinding jauh: penjaga, bukan magnet"
         },
         {
           "param": "persenChg",
@@ -2500,15 +2539,15 @@
           "lapis": "observasi",
           "nilai": -1.18,
           "arah": -0.14,
-          "ket": "perubahan 24j -1.18% — persentil 46 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.00%"
+          "ket": "perubahan 24j -1.18% — persentil 47 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.06%"
         },
         {
           "param": "persenVol",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": 634.5,
+          "nilai": 626.7,
           "arah": 0,
-          "ket": "volume swap 24j $634.5jt — persentil 99 dari kawasan (pusat perhatian dana hari ini)"
+          "ket": "volume swap 24j $626.7jt — persentil 99 dari kawasan (pusat perhatian dana hari ini)"
         },
         {
           "param": "sesi",
@@ -2546,41 +2585,41 @@
           "param": "rsi1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 47.6,
-          "arah": -0.11,
-          "ket": "RSI-14 harian 47.6 — netral"
+          "nilai": 47.2,
+          "arah": -0.13,
+          "ket": "RSI-14 harian 47.2 — netral"
         },
         {
           "param": "macd1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 2.104,
+          "nilai": 2.091,
           "arah": 1,
-          "ket": "MACD harian: histogram +2.104% harga — momentum harian bullish; rangka waktu besar ikut bicara"
+          "ket": "MACD harian: histogram +2.091% harga — momentum harian bullish; rangka waktu besar ikut bicara"
         },
         {
           "param": "donchian30d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 40.9,
-          "arah": -0.14,
-          "ket": "posisi 41% rentang 30 hari (Donchian) — tengah rentang"
+          "nilai": 40.1,
+          "arah": -0.16,
+          "ket": "posisi 40% rentang 30 hari (Donchian) — tengah rentang"
         },
         {
           "param": "jarak90d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 89.56,
+          "nilai": 90.42,
           "arah": -1,
-          "ket": "kuartalan: −104.5% dari puncak 90 hari / +14.9% dari lantai — ruang dua arah lebar dalam skala kuartal"
+          "ket": "kuartalan: −105.1% dari puncak 90 hari / +14.7% dari lantai — ruang dua arah lebar dalam skala kuartal"
         },
         {
           "param": "momen30d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -13.28,
+          "nilai": -13.54,
           "arah": -0.79,
-          "ket": "momentum bulanan 30 hari -13.3% — langkah bulanan normal"
+          "ket": "momentum bulanan 30 hari -13.5% — langkah bulanan normal"
         },
         {
           "param": "streak1d",
@@ -2610,33 +2649,33 @@
           "param": "jamFunding",
           "domain": "kalender",
           "lapis": "observasi",
-          "nilai": 15.71,
+          "nilai": 15.49,
           "arah": 0,
-          "ket": "15.7 jam menuju pembayaran funding berikutnya — jarak funding normal"
+          "ket": "15.5 jam menuju pembayaran funding berikutnya — jarak funding normal"
         },
         {
           "param": "fundVsBtc",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.0038,
-          "arah": 0.01,
-          "ket": "funding relatif vs BTC -0.0038% — sejajar suhu pasar"
+          "nilai": -0.004,
+          "arah": 0.02,
+          "ket": "funding relatif vs BTC -0.0040% — sejajar suhu pasar"
         },
         {
           "param": "lsAkun",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 2.82,
+          "nilai": 2.87,
           "arah": -0.35,
-          "ket": "rasio akun long/short 2.82 (OKX swap SOL) — kerumunan akun LONG ramai: bahan long-squeeze bila harga gagal naik"
+          "ket": "rasio akun long/short 2.87 (OKX swap SOL) — kerumunan akun LONG ramai: bahan long-squeeze bila harga gagal naik"
         },
         {
           "param": "lsTren",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.83,
+          "nilai": -0.78,
           "arah": 0.4,
-          "ket": "kerumunan akun MELEBUR (Δrasio -0.83 sejak 48 jam) — posisi dibongkar cepat: pasar membersihkan kerumunan"
+          "ket": "kerumunan akun MELEBUR (Δrasio -0.78 sejak 48 jam) — posisi dibongkar cepat: pasar membersihkan kerumunan"
         },
         {
           "param": "lsTaker",
@@ -2650,9 +2689,9 @@
           "param": "bukuGradien",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.046,
-          "arah": 0.08,
-          "ket": "gradien buku: distribusi merata — bid depan 38% vs ask depan 34% dari massa 1%"
+          "nilai": 0.037,
+          "arah": 0.07,
+          "ket": "gradien buku: distribusi merata — bid depan 27% vs ask depan 23% dari massa 1%"
         },
         {
           "param": "garchSigma",
@@ -2682,7 +2721,7 @@
           "param": "pocJarak",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": -3.44,
+          "nilai": -3.16,
           "arah": -0.3,
           "ket": "POC volume 48 jam 59.01708 (di bawah harga — magnet tarik turun)"
         },
@@ -2690,9 +2729,9 @@
           "param": "mcPnaik",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 60.4,
-          "arah": 0.25,
-          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 60% — distribusi condong naik"
+          "nilai": 58.5,
+          "arah": 0.2,
+          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 59% — distribusi condong naik"
         },
         {
           "param": "ixFundingOI",
@@ -2706,9 +2745,9 @@
           "param": "ixVolAtr",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.022,
-          "arah": 0.02,
-          "ket": "volume×rezim-ATR: 0.022 × persentil 0.26 — volume dibaca di rezim volatilitas normal"
+          "nilai": 0.031,
+          "arah": 0.03,
+          "ket": "volume×rezim-ATR: 0.031 × persentil 0.26 — volume dibaca di rezim volatilitas normal"
         },
         {
           "param": "ixTrenFunding",
@@ -2716,23 +2755,23 @@
           "lapis": "observasi",
           "nilai": 0,
           "arah": 0,
-          "ket": "tren4h×funding: 1×0 — netral"
+          "ket": "tren4h×funding: 0.333×0 — netral"
         },
         {
           "param": "ixBukuTren",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.057,
-          "arah": 0.06,
-          "ket": "buku×tren1h: 0.143×0.333 — buku tak memihak"
+          "nilai": -0.022,
+          "arah": -0.02,
+          "ket": "buku×tren1h: -0.055×0.333 — buku tak memihak"
         },
         {
           "param": "ixDonchianVol",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": -0.004,
-          "arah": 0,
-          "ket": "breakout×volume: donchian -0.145 × volZ 0.022 — konfirmasi tipis"
+          "nilai": -0.005,
+          "arah": -0.01,
+          "ket": "breakout×volume: donchian -0.158 × volZ 0.031 — konfirmasi tipis"
         },
         {
           "param": "ixFlowTren",
@@ -2746,37 +2785,37 @@
     },
     {
       "simbol": "BNB",
-      "harga": 465.7,
+      "harga": 466,
       "rezim": "NAIK",
       "atrPct": 0.75,
-      "fundingPct": 0.0096,
+      "fundingPct": 0.0097,
       "oiJuta": 34.3,
-      "oiDeltaPct": 0.25,
+      "oiDeltaPct": 0.05,
       "jumlahParam": 67,
       "konsensus": {
         "momentum": {
-          "arah": 0.05,
-          "bicara": 11
-        },
-        "aliran": {
-          "arah": 0.13,
-          "bicara": 3
+          "arah": 0.11,
+          "bicara": 10
         },
         "tren": {
           "arah": 0.28,
           "bicara": 8
         },
+        "aliran": {
+          "arah": 0.32,
+          "bicara": 2
+        },
         "volatilitas": {
-          "arah": 0.29,
+          "arah": 0.3,
           "bicara": 2
         },
         "mikrostruktur": {
-          "arah": -0.35,
-          "bicara": 1
+          "arah": 0.36,
+          "bicara": 3
         },
         "derivatif": {
-          "arah": -0.1,
-          "bicara": 2
+          "arah": -0.35,
+          "bicara": 1
         }
       },
       "params": [
@@ -2784,9 +2823,9 @@
           "param": "macd",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": -0.151,
-          "arah": -0.99,
-          "ket": "MACD histogram -0.151% dari harga dan menyempit — momentum menipis"
+          "nilai": -0.146,
+          "arah": -0.98,
+          "ket": "MACD histogram -0.146% dari harga dan menyempit — momentum menipis"
         },
         {
           "param": "adx",
@@ -2800,25 +2839,25 @@
           "param": "bollinger",
           "domain": "volatilitas",
           "lapis": "inti",
-          "nilai": 0.421,
-          "arah": -0.13,
-          "ket": "Bollinger %B 0.42 dalam band · lebar band 3.0%"
+          "nilai": 0.441,
+          "arah": -0.09,
+          "ket": "Bollinger %B 0.44 dalam band · lebar band 3.0%"
         },
         {
           "param": "vwap",
           "domain": "aliran",
           "lapis": "inti",
-          "nilai": -0.17,
-          "arah": -0.24,
-          "ket": "harga di bawah VWAP-24j 466.4999 (-0.17%) — mengapung dekat nilai wajar intraday"
+          "nilai": -0.11,
+          "arah": -0.15,
+          "ket": "harga di bawah VWAP-24j 466.4972 (-0.11%) — mengapung dekat nilai wajar intraday"
         },
         {
           "param": "obv",
           "domain": "aliran",
           "lapis": "inti",
-          "nilai": 2,
+          "nilai": 2.1,
           "arah": 0.02,
-          "ket": "OBV 48 jam mengalir MASUK (2.0% volume rata-jam) — beli agresif mendominasi"
+          "ket": "OBV 48 jam mengalir MASUK (2.1% volume rata-jam) — beli agresif mendominasi"
         },
         {
           "param": "swing",
@@ -2832,9 +2871,9 @@
           "param": "pola",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": "hammer — ekor bawah panjang, harga rendah DITOLAK",
-          "arah": 0.45,
-          "ket": "pola lilin: hammer — ekor bawah panjang, harga rendah DITOLAK (badan 18% rentang lilin)"
+          "nilai": "bullish engulfing — jual habis ditelan beli, pembalikan intraday",
+          "arah": 0.7,
+          "ket": "pola lilin: bullish engulfing — jual habis ditelan beli, pembalikan intraday (badan 31% rentang lilin)"
         },
         {
           "param": "konsist",
@@ -2849,24 +2888,24 @@
           "domain": "tren",
           "lapis": "inti",
           "nilai": 465.9333,
-          "arah": -0.02,
-          "ket": "pivot klasik harian: P 465.933 · R1 475.567 · S1 455.867 — harga antara S1 dan P — bias harian ke bawah"
+          "arah": 0.01,
+          "ket": "pivot klasik harian: P 465.933 · R1 475.567 · S1 455.867 — harga antara P dan R1 — bias harian ke atas"
         },
         {
           "param": "relatif",
           "domain": "relatif",
           "lapis": "inti",
-          "nilai": -0.05,
-          "arah": -0.01,
-          "ket": "kekuatan relatif 24 jam: LEBIH LEMAH dari BTC 0.05% (koin -0.66% vs BTC -0.61%) — sekadar mengikuti pasar"
+          "nilai": 0.13,
+          "arah": 0.02,
+          "ket": "kekuatan relatif 24 jam: LEBIH KUAT dari BTC 0.13% (koin -0.60% vs BTC -0.73%) — sekadar mengikuti pasar"
         },
         {
           "param": "funding",
           "domain": "derivatif",
           "lapis": "inti",
-          "nilai": 0.0096,
+          "nilai": 0.0097,
           "arah": 0,
-          "ket": "funding futures +0.0096% per interval — long membayar normal — tidak ada kerumunan ekstrem"
+          "ket": "funding futures +0.0097% per interval — long membayar normal — tidak ada kerumunan ekstrem"
         },
         {
           "param": "oi",
@@ -2874,7 +2913,7 @@
           "lapis": "inti",
           "nilai": 34.3,
           "arah": 0,
-          "ket": "open interest $34.3 juta · Δ+0.25% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
+          "ket": "open interest $34.3 juta · Δ+0.05% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
         },
         {
           "param": "ema1h",
@@ -2888,81 +2927,81 @@
           "param": "rsi1h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 50.1,
-          "arah": 0,
-          "ket": "RSI-14 50.1 — netral"
+          "nilai": 50.8,
+          "arah": 0.04,
+          "ket": "RSI-14 50.8 — netral"
         },
         {
           "param": "roc12",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.22,
-          "arah": 0.06,
-          "ket": "ROC-12j +0.22% — naik terukur"
+          "nilai": 0.28,
+          "arah": 0.08,
+          "ket": "ROC-12j +0.28% — naik terukur"
         },
         {
           "param": "roc48",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 3.67,
-          "arah": 0.8,
-          "ket": "ROC-48j +3.67% — naik terukur"
+          "nilai": 3.74,
+          "arah": 0.81,
+          "ket": "ROC-48j +3.74% — naik terukur"
         },
         {
           "param": "stoch",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 22.6,
-          "arah": -0.38,
-          "ket": "Stoch %K 23 / %D 22 — tengah rentang · %K merangkak naik — PERPUTARAN %K baru"
+          "nilai": 24.8,
+          "arah": -0.33,
+          "ket": "Stoch %K 25 / %D 23 — tengah rentang · %K merangkak naik — PERPUTARAN %K baru"
         },
         {
           "param": "mfi",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 58.5,
-          "arah": 0.33,
-          "ket": "MFI-14 58 — arus masuk dominan"
+          "nilai": 58.8,
+          "arah": 0.34,
+          "ket": "MFI-14 59 — arus masuk dominan"
         },
         {
           "param": "cci",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -28,
-          "arah": -0.18,
-          "ket": "CCI-20 -28 — di bawah rata statistik"
+          "nilai": -23,
+          "arah": -0.14,
+          "ket": "CCI-20 -23 — di bawah rata statistik"
         },
         {
           "param": "jarakEkstrem",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": -8.44,
-          "arah": 0.84,
-          "ket": "jarak 10 hari: −2.2% dari puncak / +10.6% dari lantai — ruang gerak dua arah masih lebar"
+          "nilai": -8.56,
+          "arah": 0.86,
+          "ket": "jarak 10 hari: −2.1% dari puncak / +10.7% dari lantai — ruang gerak dua arah masih lebar"
         },
         {
           "param": "atrPctile",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 0.4,
+          "nilai": 0.43,
           "arah": 0,
-          "ket": "ATR14 0.75% harga — persentil 40 dari ~35 pengukuran 10 hari: volatilitas normal"
+          "ket": "ATR14 0.76% harga — persentil 43 dari ~35 pengukuran 10 hari: volatilitas normal"
         },
         {
           "param": "volZ",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": -0.06,
-          "arah": -0.03,
-          "ket": "volume 24 jam -0.06σ dari rata 30 hari, taker-buy 51% — volume tenang"
+          "nilai": -0.03,
+          "arah": -0.01,
+          "ket": "volume 24 jam -0.03σ dari rata 30 hari, taker-buy 51% — volume tenang"
         },
         {
           "param": "bodyRatio",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.4,
-          "arah": -0.1,
-          "ket": "rata badan lilin 40% rentang, 7/12 hijau — lilin normal"
+          "nilai": 0.41,
+          "arah": -0.07,
+          "ket": "rata badan lilin 41% rentang, 7/12 hijau — lilin normal"
         },
         {
           "param": "ema4h",
@@ -2976,24 +3015,24 @@
           "param": "macd4h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.209,
+          "nilai": 0.213,
           "arah": 0.3,
-          "ket": "MACD 4h: histogram +0.209% harga — menyempit — momentum menipis; rangka waktu besar bullish"
+          "ket": "MACD 4h: histogram +0.213% harga — menyempit — momentum menipis; rangka waktu besar bullish"
         },
         {
           "param": "rsi4h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 58.7,
-          "arah": 0.4,
-          "ket": "RSI-14 58.7 — momentum pembeli dominan"
+          "nilai": 59,
+          "arah": 0.41,
+          "ket": "RSI-14 59.0 — momentum pembeli dominan"
         },
         {
           "param": "bb4h",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 0.736,
-          "arah": 0.38,
+          "nilai": 0.744,
+          "arah": 0.39,
           "ket": "Bollinger %B 4h 0.74 dalam band · lebar band 7.4%"
         },
         {
@@ -3016,9 +3055,9 @@
           "param": "atrRatio",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 2.06,
+          "nilai": 2.04,
           "arah": 0,
-          "ket": "ATR 4h ≈ 1.55% vs 1h 0.75% (2.1×) — volatilitas membesar di rangka waktu besar"
+          "ket": "ATR 4h ≈ 1.55% vs 1h 0.76% (2.0×) — volatilitas membesar di rangka waktu besar"
         },
         {
           "param": "fundRata3",
@@ -3040,49 +3079,49 @@
           "param": "bukuImbalans",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": -0.036,
-          "arah": -0.06,
-          "ket": "buku 1%: ASK menumpuk 4% (imbalance -0.04) — buku seimbang — arah dari aliran, bukan tumpukan"
+          "nilai": 0.202,
+          "arah": 0.32,
+          "ket": "buku 1%: BID menumpuk 20% (imbalance +0.20) — beli sedikit unggul"
         },
         {
           "param": "bukuSpread",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.9,
+          "nilai": 0.4,
           "arah": 0,
-          "ket": "spread 0.9 bps — sangat rapat: institusi standby"
+          "ket": "spread 0.4 bps — sangat rapat: institusi standby"
         },
         {
           "param": "bukuKedalaman",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.93,
-          "arah": -0.06,
-          "ket": "kedalaman 50 level: $51rb bid vs $55rb ask (rasio 0.93) — kedalaman berimbang"
+          "nilai": 1.51,
+          "arah": 0.4,
+          "ket": "kedalaman 50 level: $87rb bid vs $58rb ask (rasio 1.51) — amunisi beli jauh lebih tebal"
         },
         {
           "param": "bukuDinding",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 465.78,
-          "arah": -0.35,
-          "ket": "dinding terbesar DI SISI ASK $5rb di 465.7800 (0.06% dari mid) — dinding dekat: magnet pergerakan jangka pendek"
+          "nilai": 465.19,
+          "arah": 0.35,
+          "ket": "dinding terbesar DI SISI BID $15rb di 465.1900 (0.13% dari mid) — dinding dekat: magnet pergerakan jangka pendek"
         },
         {
           "param": "persenChg",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": -0.9,
-          "arah": -0.11,
-          "ket": "perubahan 24j -0.90% — persentil 53 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.00%"
+          "nilai": -0.68,
+          "arah": -0.08,
+          "ket": "perubahan 24j -0.68% — persentil 60 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.06%"
         },
         {
           "param": "persenVol",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": 35.4,
+          "nilai": 35.1,
           "arah": 0,
-          "ket": "volume swap 24j $35.4jt — persentil 95 dari kawasan (pusat perhatian dana hari ini)"
+          "ket": "volume swap 24j $35.1jt — persentil 95 dari kawasan (pusat perhatian dana hari ini)"
         },
         {
           "param": "sesi",
@@ -3120,23 +3159,23 @@
           "param": "rsi1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 45.7,
+          "nilai": 45.9,
           "arah": -0.19,
-          "ket": "RSI-14 harian 45.7 — netral"
+          "ket": "RSI-14 harian 45.9 — netral"
         },
         {
           "param": "macd1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 1.972,
+          "nilai": 1.975,
           "arah": 1,
-          "ket": "MACD harian: histogram +1.972% harga — momentum harian bullish; rangka waktu besar ikut bicara"
+          "ket": "MACD harian: histogram +1.975% harga — momentum harian bullish; rangka waktu besar ikut bicara"
         },
         {
           "param": "donchian30d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 38.2,
+          "nilai": 38.3,
           "arah": -0.19,
           "ket": "posisi 38% rentang 30 hari (Donchian) — kawasan bawah rentang: tekanan berlanjut"
         },
@@ -3144,15 +3183,15 @@
           "param": "jarak90d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 59.53,
+          "nilai": 59.36,
           "arah": -1,
-          "ket": "kuartalan: −73.9% dari puncak 90 hari / +14.4% dari lantai — ruang dua arah lebar dalam skala kuartal"
+          "ket": "kuartalan: −73.8% dari puncak 90 hari / +14.5% dari lantai — ruang dua arah lebar dalam skala kuartal"
         },
         {
           "param": "momen30d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -15.94,
+          "nilai": -15.89,
           "arah": -0.85,
           "ket": "momentum bulanan 30 hari -15.9% — langkah bulanan normal"
         },
@@ -3176,25 +3215,25 @@
           "param": "basisPct",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.094,
-          "arah": -0.09,
-          "ket": "basis perp-vs-spot -0.094% — basis normal"
+          "nilai": -0.075,
+          "arah": -0.07,
+          "ket": "basis perp-vs-spot -0.075% — basis normal"
         },
         {
           "param": "jamFunding",
           "domain": "kalender",
           "lapis": "observasi",
-          "nilai": 15.71,
+          "nilai": 15.49,
           "arah": 0,
-          "ket": "15.7 jam menuju pembayaran funding berikutnya — jarak funding normal"
+          "ket": "15.5 jam menuju pembayaran funding berikutnya — jarak funding normal"
         },
         {
           "param": "fundVsBtc",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 0.0071,
+          "nilai": 0.007,
           "arah": -0.03,
-          "ket": "funding relatif vs BTC +0.0071% — sejajar suhu pasar"
+          "ket": "funding relatif vs BTC +0.0070% — sejajar suhu pasar"
         },
         {
           "param": "lsAkun",
@@ -3208,9 +3247,9 @@
           "param": "lsTren",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.13,
-          "arah": 0.16,
-          "ket": "kerumunan akun MELEBUR (Δrasio -0.13 sejak 48 jam) — keanggotaan kerumunan stabil"
+          "nilai": -0.12,
+          "arah": 0.14,
+          "ket": "kerumunan akun MELEBUR (Δrasio -0.12 sejak 48 jam) — keanggotaan kerumunan stabil"
         },
         {
           "param": "lsTaker",
@@ -3224,9 +3263,9 @@
           "param": "bukuGradien",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.038,
-          "arah": 0.07,
-          "ket": "gradien buku: distribusi merata — bid depan 11% vs ask depan 8% dari massa 1%"
+          "nilai": -0.016,
+          "arah": -0.03,
+          "ket": "gradien buku: distribusi merata — bid depan 11% vs ask depan 13% dari massa 1%"
         },
         {
           "param": "garchSigma",
@@ -3256,7 +3295,7 @@
           "param": "pocJarak",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 0.41,
+          "nilai": 0.34,
           "arah": 0.3,
           "ket": "POC volume 48 jam 467.5938 (di atas harga — magnet tarik naik)"
         },
@@ -3264,9 +3303,9 @@
           "param": "mcPnaik",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 58.6,
-          "arah": 0.21,
-          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 59% — distribusi condong naik"
+          "nilai": 58.4,
+          "arah": 0.2,
+          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 58% — distribusi condong naik"
         },
         {
           "param": "ixFundingOI",
@@ -3280,9 +3319,9 @@
           "param": "ixVolAtr",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": -0.026,
-          "arah": -0.03,
-          "ket": "volume×rezim-ATR: -0.026 × persentil 0.4 — volume dibaca di rezim volatilitas normal"
+          "nilai": -0.015,
+          "arah": -0.01,
+          "ket": "volume×rezim-ATR: -0.015 × persentil 0.43 — volume dibaca di rezim volatilitas normal"
         },
         {
           "param": "ixTrenFunding",
@@ -3296,17 +3335,17 @@
           "param": "ixBukuTren",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": -0.023,
-          "arah": -0.02,
-          "ket": "buku×tren1h: -0.057×0.333 — buku tak memihak"
+          "nilai": 0.129,
+          "arah": 0.13,
+          "ket": "buku×tren1h: 0.323×0.333 — buku tak memihak"
         },
         {
           "param": "ixDonchianVol",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.005,
-          "arah": 0.01,
-          "ket": "breakout×volume: donchian -0.189 × volZ -0.026 — konfirmasi tipis"
+          "nilai": 0.003,
+          "arah": 0,
+          "ket": "breakout×volume: donchian -0.187 × volZ -0.015 — konfirmasi tipis"
         },
         {
           "param": "ixFlowTren",
@@ -3324,8 +3363,8 @@
       "rezim": "NAIK",
       "atrPct": 0.91,
       "fundingPct": 0.01,
-      "oiJuta": 69.7,
-      "oiDeltaPct": 0.28,
+      "oiJuta": 69,
+      "oiDeltaPct": -1.08,
       "jumlahParam": 67,
       "konsensus": {
         "momentum": {
@@ -3333,11 +3372,11 @@
           "bicara": 11
         },
         "volatilitas": {
-          "arah": 0.1,
+          "arah": 0.12,
           "bicara": 3
         },
         "aliran": {
-          "arah": 0.05,
+          "arah": 0.04,
           "bicara": 3
         },
         "tren": {
@@ -3350,7 +3389,7 @@
         },
         "mikrostruktur": {
           "arah": 0.26,
-          "bicara": 3
+          "bicara": 2
         },
         "interaksi": {
           "arah": -0.45,
@@ -3372,7 +3411,7 @@
           "lapis": "inti",
           "nilai": 30.2,
           "arah": -0.07,
-          "ket": "ADX 30 — trend kuat · +DI 23 vs −DI 25 (penjual mengendalikan arah)"
+          "ket": "ADX 30 — trend kuat · +DI 22 vs −DI 25 (penjual mengendalikan arah)"
         },
         {
           "param": "bollinger",
@@ -3388,7 +3427,7 @@
           "lapis": "inti",
           "nilai": -0.32,
           "arah": -0.42,
-          "ket": "harga di bawah VWAP-24j 0.8134303 (-0.32%) — mengapung dekat nilai wajar intraday"
+          "ket": "harga di bawah VWAP-24j 0.8134192 (-0.32%) — mengapung dekat nilai wajar intraday"
         },
         {
           "param": "obv",
@@ -3412,7 +3451,7 @@
           "lapis": "inti",
           "nilai": "hammer — ekor bawah panjang, harga rendah DITOLAK",
           "arah": 0.45,
-          "ket": "pola lilin: hammer — ekor bawah panjang, harga rendah DITOLAK (badan 9% rentang lilin)"
+          "ket": "pola lilin: hammer — ekor bawah panjang, harga rendah DITOLAK (badan 8% rentang lilin)"
         },
         {
           "param": "konsist",
@@ -3434,9 +3473,9 @@
           "param": "relatif",
           "domain": "relatif",
           "lapis": "inti",
-          "nilai": -0.34,
-          "arah": -0.06,
-          "ket": "kekuatan relatif 24 jam: LEBIH LEMAH dari BTC 0.34% (koin -0.95% vs BTC -0.61%) — sekadar mengikuti pasar"
+          "nilai": -0.23,
+          "arah": -0.04,
+          "ket": "kekuatan relatif 24 jam: LEBIH LEMAH dari BTC 0.23% (koin -0.95% vs BTC -0.73%) — sekadar mengikuti pasar"
         },
         {
           "param": "funding",
@@ -3450,9 +3489,9 @@
           "param": "oi",
           "domain": "derivatif",
           "lapis": "inti",
-          "nilai": 69.7,
+          "nilai": 69,
           "arah": 0,
-          "ket": "open interest $69.7 juta · Δ+0.28% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
+          "ket": "open interest $69.0 juta · Δ-1.08% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
         },
         {
           "param": "ema1h",
@@ -3498,17 +3537,17 @@
           "param": "mfi",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 56.9,
-          "arah": 0.27,
-          "ket": "MFI-14 57 — arus masuk dominan"
+          "nilai": 56.5,
+          "arah": 0.25,
+          "ket": "MFI-14 56 — arus masuk dominan"
         },
         {
           "param": "cci",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -62,
-          "arah": -0.39,
-          "ket": "CCI-20 -62 — di bawah rata statistik"
+          "nilai": -60,
+          "arah": -0.38,
+          "ket": "CCI-20 -60 — di bawah rata statistik"
         },
         {
           "param": "jarakEkstrem",
@@ -3522,17 +3561,17 @@
           "param": "atrPctile",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 0.6,
+          "nilai": 0.63,
           "arah": 0,
-          "ket": "ATR14 0.94% harga — persentil 60 dari ~35 pengukuran 10 hari: volatilitas normal"
+          "ket": "ATR14 0.95% harga — persentil 63 dari ~35 pengukuran 10 hari: volatilitas normal"
         },
         {
           "param": "volZ",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 0.31,
+          "nilai": 0.32,
           "arah": -0.14,
-          "ket": "volume 24 jam +0.31σ dari rata 30 hari, taker-buy 43% — volume tenang"
+          "ket": "volume 24 jam +0.32σ dari rata 30 hari, taker-buy 43% — volume tenang"
         },
         {
           "param": "bodyRatio",
@@ -3594,9 +3633,9 @@
           "param": "atrRatio",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 2.2,
+          "nilai": 2.19,
           "arah": 0,
-          "ket": "ATR 4h ≈ 2.07% vs 1h 0.94% (2.2×) — volatilitas membesar di rangka waktu besar"
+          "ket": "ATR 4h ≈ 2.07% vs 1h 0.95% (2.2×) — volatilitas membesar di rangka waktu besar"
         },
         {
           "param": "fundRata3",
@@ -3618,9 +3657,9 @@
           "param": "bukuImbalans",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.124,
-          "arah": 0.2,
-          "ket": "buku 1%: BID menumpuk 12% (imbalance +0.12) — buku seimbang — arah dari aliran, bukan tumpukan"
+          "nilai": 0.092,
+          "arah": 0.15,
+          "ket": "buku 1%: BID menumpuk 9% (imbalance +0.09) — buku seimbang — arah dari aliran, bukan tumpukan"
         },
         {
           "param": "bukuSpread",
@@ -3634,33 +3673,33 @@
           "param": "bukuKedalaman",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 1.28,
-          "arah": 0.23,
-          "ket": "kedalaman 50 level: $512rb bid vs $399rb ask (rasio 1.28) — kedalaman berimbang"
+          "nilai": 1.2,
+          "arah": 0.16,
+          "ket": "kedalaman 50 level: $499rb bid vs $415rb ask (rasio 1.20) — kedalaman berimbang"
         },
         {
           "param": "bukuDinding",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.8074,
+          "nilai": 0.8061,
           "arah": 0.35,
-          "ket": "dinding terbesar DI SISI BID $90rb di 0.8074000 (0.40% dari mid) — dinding dekat: magnet pergerakan jangka pendek"
+          "ket": "dinding terbesar DI SISI BID $109rb di 0.8061000 (0.56% dari mid) — dinding jauh: penjaga, bukan magnet"
         },
         {
           "param": "persenChg",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": -0.9,
-          "arah": -0.11,
-          "ket": "perubahan 24j -0.90% — persentil 53 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.00%"
+          "nilai": -0.76,
+          "arah": -0.09,
+          "ket": "perubahan 24j -0.76% — persentil 57 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.06%"
         },
         {
           "param": "persenVol",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": 232.5,
+          "nilai": 230.9,
           "arah": 0,
-          "ket": "volume swap 24j $232.5jt — persentil 99 dari kawasan (pusat perhatian dana hari ini)"
+          "ket": "volume swap 24j $230.9jt — persentil 99 dari kawasan (pusat perhatian dana hari ini)"
         },
         {
           "param": "sesi",
@@ -3762,33 +3801,33 @@
           "param": "jamFunding",
           "domain": "kalender",
           "lapis": "observasi",
-          "nilai": 15.71,
+          "nilai": 15.49,
           "arah": 0,
-          "ket": "15.7 jam menuju pembayaran funding berikutnya — jarak funding normal"
+          "ket": "15.5 jam menuju pembayaran funding berikutnya — jarak funding normal"
         },
         {
           "param": "fundVsBtc",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 0.0075,
+          "nilai": 0.0074,
           "arah": -0.03,
-          "ket": "funding relatif vs BTC +0.0075% — sejajar suhu pasar"
+          "ket": "funding relatif vs BTC +0.0074% — sejajar suhu pasar"
         },
         {
           "param": "lsAkun",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 2.03,
+          "nilai": 2.07,
           "arah": -0.35,
-          "ket": "rasio akun long/short 2.03 (OKX swap XRP) — kerumunan akun LONG ramai: bahan long-squeeze bila harga gagal naik"
+          "ket": "rasio akun long/short 2.07 (OKX swap XRP) — kerumunan akun LONG ramai: bahan long-squeeze bila harga gagal naik"
         },
         {
           "param": "lsTren",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.51,
+          "nilai": -0.48,
           "arah": 0.4,
-          "ket": "kerumunan akun MELEBUR (Δrasio -0.51 sejak 48 jam) — posisi dibongkar cepat: pasar membersihkan kerumunan"
+          "ket": "kerumunan akun MELEBUR (Δrasio -0.48 sejak 48 jam) — posisi dibongkar cepat: pasar membersihkan kerumunan"
         },
         {
           "param": "lsTaker",
@@ -3802,9 +3841,9 @@
           "param": "bukuGradien",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": -0.017,
-          "arah": -0.03,
-          "ket": "gradien buku: distribusi merata — bid depan 10% vs ask depan 12% dari massa 1%"
+          "nilai": -0.005,
+          "arah": -0.01,
+          "ket": "gradien buku: distribusi merata — bid depan 9% vs ask depan 9% dari massa 1%"
         },
         {
           "param": "garchSigma",
@@ -3842,9 +3881,9 @@
           "param": "mcPnaik",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 56.6,
-          "arah": 0.16,
-          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 57% — distribusi condong naik"
+          "nilai": 58.8,
+          "arah": 0.21,
+          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 59% — distribusi condong naik"
         },
         {
           "param": "ixFundingOI",
@@ -3858,9 +3897,9 @@
           "param": "ixVolAtr",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": -0.139,
+          "nilai": -0.145,
           "arah": -0.14,
-          "ket": "volume×rezim-ATR: -0.139 × persentil 0.6 — volume dibaca di rezim volatilitas normal"
+          "ket": "volume×rezim-ATR: -0.145 × persentil 0.63 — volume dibaca di rezim volatilitas normal"
         },
         {
           "param": "ixTrenFunding",
@@ -3874,9 +3913,9 @@
           "param": "ixBukuTren",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.08,
-          "arah": 0.08,
-          "ket": "buku×tren1h: 0.199×0.333 — buku tak memihak"
+          "nilai": 0.059,
+          "arah": 0.06,
+          "ket": "buku×tren1h: 0.147×0.333 — buku tak memihak"
         },
         {
           "param": "ixDonchianVol",
@@ -3884,7 +3923,7 @@
           "lapis": "observasi",
           "nilai": 0.004,
           "arah": 0,
-          "ket": "breakout×volume: donchian -0.028 × volZ -0.139 — konfirmasi tipis"
+          "ket": "breakout×volume: donchian -0.028 × volZ -0.145 — konfirmasi tipis"
         },
         {
           "param": "ixFlowTren",
@@ -3900,10 +3939,10 @@
       "simbol": "DOGE",
       "harga": 0.05011,
       "rezim": "NAIK",
-      "atrPct": 0.89,
+      "atrPct": 0.9,
       "fundingPct": 0.01,
       "oiJuta": 48.6,
-      "oiDeltaPct": 0.67,
+      "oiDeltaPct": 0.01,
       "jumlahParam": 67,
       "konsensus": {
         "momentum": {
@@ -3923,7 +3962,7 @@
           "bicara": 7
         },
         "derivatif": {
-          "arah": -0.1,
+          "arah": -0.09,
           "bicara": 3
         },
         "mikrostruktur": {
@@ -3931,7 +3970,7 @@
           "bicara": 2
         },
         "relatif": {
-          "arah": -0.25,
+          "arah": -0.23,
           "bicara": 1
         },
         "interaksi": {
@@ -3970,7 +4009,7 @@
           "lapis": "inti",
           "nilai": -0.22,
           "arah": -0.3,
-          "ket": "harga di bawah VWAP-24j 0.05022231 (-0.22%) — mengapung dekat nilai wajar intraday"
+          "ket": "harga di bawah VWAP-24j 0.05022192 (-0.22%) — mengapung dekat nilai wajar intraday"
         },
         {
           "param": "obv",
@@ -3994,7 +4033,7 @@
           "lapis": "inti",
           "nilai": "hammer — ekor bawah panjang, harga rendah DITOLAK",
           "arah": 0.45,
-          "ket": "pola lilin: hammer — ekor bawah panjang, harga rendah DITOLAK (badan 30% rentang lilin)"
+          "ket": "pola lilin: hammer — ekor bawah panjang, harga rendah DITOLAK (badan 26% rentang lilin)"
         },
         {
           "param": "konsist",
@@ -4016,9 +4055,9 @@
           "param": "relatif",
           "domain": "relatif",
           "lapis": "inti",
-          "nilai": -0.73,
-          "arah": -0.13,
-          "ket": "kekuatan relatif 24 jam: LEBIH LEMAH dari BTC 0.73% (koin -1.34% vs BTC -0.61%) — sekadar mengikuti pasar"
+          "nilai": -0.61,
+          "arah": -0.11,
+          "ket": "kekuatan relatif 24 jam: LEBIH LEMAH dari BTC 0.61% (koin -1.34% vs BTC -0.73%) — sekadar mengikuti pasar"
         },
         {
           "param": "funding",
@@ -4034,7 +4073,7 @@
           "lapis": "inti",
           "nilai": 48.6,
           "arah": 0,
-          "ket": "open interest $48.6 juta · Δ+0.67% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
+          "ket": "open interest $48.6 juta · Δ+0.01% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
         },
         {
           "param": "ema1h",
@@ -4080,17 +4119,17 @@
           "param": "mfi",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 56.2,
-          "arah": 0.24,
-          "ket": "MFI-14 56 — arus masuk dominan"
+          "nilai": 56.5,
+          "arah": 0.25,
+          "ket": "MFI-14 57 — arus masuk dominan"
         },
         {
           "param": "cci",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -65,
-          "arah": -0.41,
-          "ket": "CCI-20 -65 — di bawah rata statistik"
+          "nilai": -62,
+          "arah": -0.39,
+          "ket": "CCI-20 -62 — di bawah rata statistik"
         },
         {
           "param": "jarakEkstrem",
@@ -4104,25 +4143,25 @@
           "param": "atrPctile",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 0.29,
+          "nilai": 0.31,
           "arah": 0,
-          "ket": "ATR14 0.91% harga — persentil 29 dari ~35 pengukuran 10 hari: volatilitas normal"
+          "ket": "ATR14 0.91% harga — persentil 31 dari ~35 pengukuran 10 hari: volatilitas normal"
         },
         {
           "param": "volZ",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 0.27,
-          "arah": -0.12,
-          "ket": "volume 24 jam +0.27σ dari rata 30 hari, taker-buy 50% — volume tenang"
+          "nilai": 0.29,
+          "arah": -0.13,
+          "ket": "volume 24 jam +0.29σ dari rata 30 hari, taker-buy 50% — volume tenang"
         },
         {
           "param": "bodyRatio",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.33,
+          "nilai": 0.32,
           "arah": -0.25,
-          "ket": "rata badan lilin 33% rentang, 6/12 hijau — lilin ragu-ragu (sumbu panjang); arah mudah berubah pikiran"
+          "ket": "rata badan lilin 32% rentang, 6/12 hijau — lilin ragu-ragu (sumbu panjang); arah mudah berubah pikiran"
         },
         {
           "param": "ema4h",
@@ -4176,7 +4215,7 @@
           "param": "atrRatio",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 2.27,
+          "nilai": 2.25,
           "arah": 0,
           "ket": "ATR 4h ≈ 2.06% vs 1h 0.91% (2.3×) — volatilitas membesar di rangka waktu besar"
         },
@@ -4200,9 +4239,9 @@
           "param": "bukuImbalans",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.093,
-          "arah": 0.15,
-          "ket": "buku 1%: BID menumpuk 9% (imbalance +0.09) — buku seimbang — arah dari aliran, bukan tumpukan"
+          "nilai": 0.074,
+          "arah": 0.12,
+          "ket": "buku 1%: BID menumpuk 7% (imbalance +0.07) — buku seimbang — arah dari aliran, bukan tumpukan"
         },
         {
           "param": "bukuSpread",
@@ -4216,9 +4255,9 @@
           "param": "bukuKedalaman",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 1.2,
-          "arah": 0.16,
-          "ket": "kedalaman 50 level: $354rb bid vs $294rb ask (rasio 1.20) — kedalaman berimbang"
+          "nilai": 1.16,
+          "arah": 0.13,
+          "ket": "kedalaman 50 level: $346rb bid vs $298rb ask (rasio 1.16) — kedalaman berimbang"
         },
         {
           "param": "bukuDinding",
@@ -4232,17 +4271,17 @@
           "param": "persenChg",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": -2.09,
-          "arah": -0.25,
-          "ket": "perubahan 24j -2.09% — persentil 29 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.00%"
+          "nilai": -1.94,
+          "arah": -0.23,
+          "ket": "perubahan 24j -1.94% — persentil 33 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.06%"
         },
         {
           "param": "persenVol",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": 159.4,
+          "nilai": 158,
           "arah": 0,
-          "ket": "volume swap 24j $159.4jt — persentil 99 dari kawasan (pusat perhatian dana hari ini)"
+          "ket": "volume swap 24j $158.0jt — persentil 99 dari kawasan (pusat perhatian dana hari ini)"
         },
         {
           "param": "sesi",
@@ -4288,9 +4327,9 @@
           "param": "macd1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 2.036,
+          "nilai": 2.035,
           "arah": 0.3,
-          "ket": "MACD harian: histogram +2.036% harga — momentum harian bullish; rangka waktu besar ikut bicara"
+          "ket": "MACD harian: histogram +2.035% harga — momentum harian bullish; rangka waktu besar ikut bicara"
         },
         {
           "param": "donchian30d",
@@ -4304,7 +4343,7 @@
           "param": "jarak90d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 80.42,
+          "nilai": 80.48,
           "arah": -1,
           "ket": "kuartalan: −97.5% dari puncak 90 hari / +17.0% dari lantai — ruang dua arah lebar dalam skala kuartal"
         },
@@ -4312,7 +4351,7 @@
           "param": "momen30d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -10.62,
+          "nilai": -10.63,
           "arah": -0.69,
           "ket": "momentum bulanan 30 hari -10.6% — langkah bulanan normal"
         },
@@ -4344,33 +4383,33 @@
           "param": "jamFunding",
           "domain": "kalender",
           "lapis": "observasi",
-          "nilai": 15.71,
+          "nilai": 15.49,
           "arah": 0,
-          "ket": "15.7 jam menuju pembayaran funding berikutnya — jarak funding normal"
+          "ket": "15.5 jam menuju pembayaran funding berikutnya — jarak funding normal"
         },
         {
           "param": "fundVsBtc",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 0.0075,
+          "nilai": 0.0074,
           "arah": -0.03,
-          "ket": "funding relatif vs BTC +0.0075% — sejajar suhu pasar"
+          "ket": "funding relatif vs BTC +0.0074% — sejajar suhu pasar"
         },
         {
           "param": "lsAkun",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 2.81,
+          "nilai": 2.83,
           "arah": -0.35,
-          "ket": "rasio akun long/short 2.81 (OKX swap DOGE) — kerumunan akun LONG ramai: bahan long-squeeze bila harga gagal naik"
+          "ket": "rasio akun long/short 2.83 (OKX swap DOGE) — kerumunan akun LONG ramai: bahan long-squeeze bila harga gagal naik"
         },
         {
           "param": "lsTren",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.29,
-          "arah": 0.35,
-          "ket": "kerumunan akun MELEBUR (Δrasio -0.29 sejak 48 jam) — posisi dibongkar cepat: pasar membersihkan kerumunan"
+          "nilai": -0.31,
+          "arah": 0.37,
+          "ket": "kerumunan akun MELEBUR (Δrasio -0.31 sejak 48 jam) — posisi dibongkar cepat: pasar membersihkan kerumunan"
         },
         {
           "param": "lsTaker",
@@ -4384,9 +4423,9 @@
           "param": "bukuGradien",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": -0.007,
-          "arah": -0.01,
-          "ket": "gradien buku: distribusi merata — bid depan 22% vs ask depan 23% dari massa 1%"
+          "nilai": 0.093,
+          "arah": 0.17,
+          "ket": "gradien buku: likuiditas bid MENGUMPUL di depan (pertahanan rapat di harga) — bid depan 28% vs ask depan 19% dari massa 1%"
         },
         {
           "param": "garchSigma",
@@ -4424,9 +4463,9 @@
           "param": "mcPnaik",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 58.4,
-          "arah": 0.2,
-          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 58% — distribusi condong naik"
+          "nilai": 57.4,
+          "arah": 0.18,
+          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 57% — distribusi condong naik"
         },
         {
           "param": "ixFundingOI",
@@ -4440,9 +4479,9 @@
           "param": "ixVolAtr",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": -0.121,
-          "arah": -0.12,
-          "ket": "volume×rezim-ATR: -0.121 × persentil 0.29 — volume dibaca di rezim volatilitas normal"
+          "nilai": -0.13,
+          "arah": -0.13,
+          "ket": "volume×rezim-ATR: -0.13 × persentil 0.31 — volume dibaca di rezim volatilitas normal"
         },
         {
           "param": "ixTrenFunding",
@@ -4456,17 +4495,17 @@
           "param": "ixBukuTren",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.059,
-          "arah": 0.06,
-          "ket": "buku×tren1h: 0.148×0.333 — buku tak memihak"
+          "nilai": 0.047,
+          "arah": 0.05,
+          "ket": "buku×tren1h: 0.118×0.333 — buku tak memihak"
         },
         {
           "param": "ixDonchianVol",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.012,
+          "nilai": 0.013,
           "arah": 0.01,
-          "ket": "breakout×volume: donchian -0.091 × volZ -0.121 — konfirmasi tipis"
+          "ket": "breakout×volume: donchian -0.092 × volZ -0.13 — konfirmasi tipis"
         },
         {
           "param": "ixFlowTren",
@@ -4480,24 +4519,24 @@
     },
     {
       "simbol": "ADA",
-      "harga": 0.13,
+      "harga": 0.1298,
       "rezim": "NAIK",
-      "atrPct": 0.99,
+      "atrPct": 1.01,
       "fundingPct": 0.01,
       "oiJuta": 18.3,
-      "oiDeltaPct": 0.06,
+      "oiDeltaPct": 0.02,
       "jumlahParam": 67,
       "konsensus": {
         "momentum": {
-          "arah": -0.13,
-          "bicara": 11
+          "arah": -0.22,
+          "bicara": 12
         },
         "tren": {
-          "arah": -0.08,
+          "arah": -0.09,
           "bicara": 9
         },
         "volatilitas": {
-          "arah": -0.03,
+          "arah": -0.06,
           "bicara": 3
         },
         "aliran": {
@@ -4509,11 +4548,11 @@
           "bicara": 2
         },
         "derivatif": {
-          "arah": -0.11,
+          "arah": -0.13,
           "bicara": 3
         },
         "mikrostruktur": {
-          "arah": -0.26,
+          "arah": -0.3,
           "bicara": 2
         },
         "interaksi": {
@@ -4526,9 +4565,9 @@
           "param": "macd",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": -0.304,
+          "nilai": -0.314,
           "arah": -1,
-          "ket": "MACD histogram -0.304% dari harga dan menyempit — momentum menipis"
+          "ket": "MACD histogram -0.314% dari harga dan menyempit — momentum menipis"
         },
         {
           "param": "adx",
@@ -4536,31 +4575,31 @@
           "lapis": "inti",
           "nilai": 21.8,
           "arah": -0.15,
-          "ket": "ADX 22 — trend terbentuk · +DI 20 vs −DI 28 (penjual mengendalikan arah)"
+          "ket": "ADX 22 — trend terbentuk · +DI 20 vs −DI 27 (penjual mengendalikan arah)"
         },
         {
           "param": "bollinger",
           "domain": "volatilitas",
           "lapis": "inti",
-          "nilai": 0.204,
-          "arah": -0.47,
-          "ket": "Bollinger %B 0.20 dalam band · lebar band 3.7%"
+          "nilai": 0.168,
+          "arah": -0.53,
+          "ket": "Bollinger %B 0.17 dalam band · lebar band 3.7%"
         },
         {
           "param": "vwap",
           "domain": "aliran",
           "lapis": "inti",
-          "nilai": -0.84,
-          "arah": -0.83,
-          "ket": "harga di bawah VWAP-24j 0.1311043 (-0.84%) — mengapung dekat nilai wajar intraday"
+          "nilai": -0.99,
+          "arah": -0.88,
+          "ket": "harga di bawah VWAP-24j 0.1310930 (-0.99%) — mengapung dekat nilai wajar intraday"
         },
         {
           "param": "obv",
           "domain": "aliran",
           "lapis": "inti",
-          "nilai": 8.6,
+          "nilai": 8.8,
           "arah": 0.09,
-          "ket": "OBV 48 jam mengalir MASUK (8.6% volume rata-jam) — beli agresif mendominasi"
+          "ket": "OBV 48 jam mengalir MASUK (8.8% volume rata-jam) — beli agresif mendominasi"
         },
         {
           "param": "swing",
@@ -4574,9 +4613,9 @@
           "param": "pola",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": "bullish engulfing — jual habis ditelan beli, pembalikan intraday",
-          "arah": 0.7,
-          "ket": "pola lilin: bullish engulfing — jual habis ditelan beli, pembalikan intraday (badan 60% rentang lilin)"
+          "nilai": "shooting star — ekor atas panjang, harga tinggi DITOLAK",
+          "arah": -0.45,
+          "ket": "pola lilin: shooting star — ekor atas panjang, harga tinggi DITOLAK (badan 14% rentang lilin)"
         },
         {
           "param": "konsist",
@@ -4591,16 +4630,16 @@
           "domain": "tren",
           "lapis": "inti",
           "nilai": 0.1305333,
-          "arah": -0.16,
+          "arah": -0.22,
           "ket": "pivot klasik harian: P 0.130533 · R1 0.133567 · S1 0.126767 — harga antara S1 dan P — bias harian ke bawah"
         },
         {
           "param": "relatif",
           "domain": "relatif",
           "lapis": "inti",
-          "nilai": -1.28,
+          "nilai": -1.31,
           "arah": -0.23,
-          "ket": "kekuatan relatif 24 jam: LEBIH LEMAH dari BTC 1.28% (koin -1.89% vs BTC -0.61%) — sekadar mengikuti pasar"
+          "ket": "kekuatan relatif 24 jam: LEBIH LEMAH dari BTC 1.31% (koin -2.04% vs BTC -0.73%) — sekadar mengikuti pasar"
         },
         {
           "param": "funding",
@@ -4616,7 +4655,7 @@
           "lapis": "inti",
           "nilai": 18.3,
           "arah": 0,
-          "ket": "open interest $18.3 juta · Δ+0.06% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
+          "ket": "open interest $18.3 juta · Δ+0.02% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
         },
         {
           "param": "ema1h",
@@ -4630,41 +4669,41 @@
           "param": "rsi1h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 43.4,
-          "arah": -0.3,
-          "ket": "RSI-14 43.4 — momentum penjual dominan"
+          "nilai": 42,
+          "arah": -0.36,
+          "ket": "RSI-14 42.0 — momentum penjual dominan"
         },
         {
           "param": "roc12",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -0.91,
-          "arah": -0.27,
-          "ket": "ROC-12j -0.91% — turun terukur"
+          "nilai": -1.07,
+          "arah": -0.31,
+          "ket": "ROC-12j -1.07% — turun terukur"
         },
         {
           "param": "roc48",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 3.92,
-          "arah": 0.83,
-          "ket": "ROC-48j +3.92% — naik terukur"
+          "nilai": 3.76,
+          "arah": 0.81,
+          "ket": "ROC-48j +3.76% — naik terukur"
         },
         {
           "param": "stoch",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 18.9,
-          "arah": -0.46,
-          "ket": "Stoch %K 19 / %D 12 — tengah rentang · %K merangkak naik"
+          "nilai": 15.1,
+          "arah": -0.54,
+          "ket": "Stoch %K 15 / %D 11 — tengah rentang · %K menekun turun"
         },
         {
           "param": "mfi",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 40.2,
-          "arah": -0.38,
-          "ket": "MFI-14 40 — arus keluar dominan"
+          "nilai": 41.2,
+          "arah": -0.34,
+          "ket": "MFI-14 41 — arus keluar dominan"
         },
         {
           "param": "cci",
@@ -4678,33 +4717,33 @@
           "param": "jarakEkstrem",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 9.15,
-          "arah": -0.92,
-          "ket": "jarak 10 hari: −19.2% dari puncak / +10.1% dari lantai — ruang gerak dua arah masih lebar"
+          "nilai": 9.48,
+          "arah": -0.95,
+          "ket": "jarak 10 hari: −19.4% dari puncak / +9.9% dari lantai — ruang gerak dua arah masih lebar"
         },
         {
           "param": "atrPctile",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 0.37,
+          "nilai": 0.4,
           "arah": 0,
-          "ket": "ATR14 1.02% harga — persentil 37 dari ~35 pengukuran 10 hari: volatilitas normal"
+          "ket": "ATR14 1.04% harga — persentil 40 dari ~35 pengukuran 10 hari: volatilitas normal"
         },
         {
           "param": "volZ",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": -0.48,
-          "arah": -0.22,
-          "ket": "volume 24 jam -0.48σ dari rata 30 hari, taker-buy 51% — volume tenang"
+          "nilai": -0.45,
+          "arah": -0.2,
+          "ket": "volume 24 jam -0.45σ dari rata 30 hari, taker-buy 52% — volume tenang"
         },
         {
           "param": "bodyRatio",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.41,
-          "arah": 0.08,
-          "ket": "rata badan lilin 41% rentang, 4/12 hijau — lilin normal"
+          "nilai": 0.37,
+          "arah": 0.15,
+          "ket": "rata badan lilin 37% rentang, 4/12 hijau — lilin normal"
         },
         {
           "param": "ema4h",
@@ -4718,25 +4757,25 @@
           "param": "macd4h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.286,
+          "nilai": 0.276,
           "arah": 0.3,
-          "ket": "MACD 4h: histogram +0.286% harga — menyempit — momentum menipis; rangka waktu besar bullish"
+          "ket": "MACD 4h: histogram +0.276% harga — menyempit — momentum menipis; rangka waktu besar bullish"
         },
         {
           "param": "rsi4h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 52.2,
-          "arah": 0.1,
-          "ket": "RSI-14 52.2 — netral"
+          "nilai": 51.7,
+          "arah": 0.08,
+          "ket": "RSI-14 51.7 — netral"
         },
         {
           "param": "bb4h",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 0.631,
-          "arah": 0.21,
-          "ket": "Bollinger %B 4h 0.63 dalam band · lebar band 8.6%"
+          "nilai": 0.614,
+          "arah": 0.18,
+          "ket": "Bollinger %B 4h 0.61 dalam band · lebar band 8.6%"
         },
         {
           "param": "swing4h",
@@ -4758,9 +4797,9 @@
           "param": "atrRatio",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 2.14,
+          "nilai": 2.12,
           "arah": 0,
-          "ket": "ATR 4h ≈ 2.20% vs 1h 1.02% (2.1×) — volatilitas membesar di rangka waktu besar"
+          "ket": "ATR 4h ≈ 2.20% vs 1h 1.04% (2.1×) — volatilitas membesar di rangka waktu besar"
         },
         {
           "param": "fundRata3",
@@ -4782,9 +4821,9 @@
           "param": "bukuImbalans",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": -0.06,
-          "arah": -0.1,
-          "ket": "buku 1%: ASK menumpuk 6% (imbalance -0.06) — buku seimbang — arah dari aliran, bukan tumpukan"
+          "nilai": -0.073,
+          "arah": -0.12,
+          "ket": "buku 1%: ASK menumpuk 7% (imbalance -0.07) — buku seimbang — arah dari aliran, bukan tumpukan"
         },
         {
           "param": "bukuSpread",
@@ -4798,17 +4837,17 @@
           "param": "bukuKedalaman",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 1.01,
-          "arah": 0.01,
-          "ket": "kedalaman 50 level: $264rb bid vs $262rb ask (rasio 1.01) — kedalaman berimbang"
+          "nilai": 0.99,
+          "arah": -0.01,
+          "ket": "kedalaman 50 level: $254rb bid vs $257rb ask (rasio 0.99) — kedalaman berimbang"
         },
         {
           "param": "bukuDinding",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.1306,
+          "nilai": 0.1305,
           "arah": -0.35,
-          "ket": "dinding terbesar DI SISI ASK $44rb di 0.1306000 (0.50% dari mid) — dinding jauh: penjaga, bukan magnet"
+          "ket": "dinding terbesar DI SISI ASK $67rb di 0.1305000 (0.58% dari mid) — dinding jauh: penjaga, bukan magnet"
         },
         {
           "param": "persenChg",
@@ -4816,15 +4855,15 @@
           "lapis": "observasi",
           "nilai": -2.92,
           "arah": -0.34,
-          "ket": "perubahan 24j -2.92% — persentil 15 dari 561 swap USDT OKX (kelompok TERTINGGAL hari ini — pisau jatuh diwaspadai); median pasar -1.00%"
+          "ket": "perubahan 24j -2.92% — persentil 16 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.06%"
         },
         {
           "param": "persenVol",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": 26.8,
+          "nilai": 26.4,
           "arah": 0,
-          "ket": "volume swap 24j $26.8jt — persentil 94 dari kawasan (pusat perhatian dana hari ini)"
+          "ket": "volume swap 24j $26.4jt — persentil 94 dari kawasan (pusat perhatian dana hari ini)"
         },
         {
           "param": "sesi",
@@ -4862,41 +4901,41 @@
           "param": "rsi1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 46.2,
-          "arah": -0.17,
-          "ket": "RSI-14 harian 46.2 — netral"
+          "nilai": 46,
+          "arah": -0.18,
+          "ket": "RSI-14 harian 46.0 — netral"
         },
         {
           "param": "macd1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 1.606,
+          "nilai": 1.599,
           "arah": 0.3,
-          "ket": "MACD harian: histogram +1.606% harga — momentum harian bullish; rangka waktu besar ikut bicara"
+          "ket": "MACD harian: histogram +1.599% harga — momentum harian bullish; rangka waktu besar ikut bicara"
         },
         {
           "param": "donchian30d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 43.9,
+          "nilai": 43.5,
           "arah": -0.1,
-          "ket": "posisi 44% rentang 30 hari (Donchian) — tengah rentang"
+          "ket": "posisi 43% rentang 30 hari (Donchian) — tengah rentang"
         },
         {
           "param": "jarak90d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 102.15,
+          "nilai": 102.62,
           "arah": -1,
-          "ket": "kuartalan: −117.2% dari puncak 90 hari / +15.1% dari lantai — ruang dua arah lebar dalam skala kuartal"
+          "ket": "kuartalan: −117.6% dari puncak 90 hari / +14.9% dari lantai — ruang dua arah lebar dalam skala kuartal"
         },
         {
           "param": "momen30d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -10.9,
-          "arah": -0.7,
-          "ket": "momentum bulanan 30 hari -10.9% — langkah bulanan normal"
+          "nilai": -11.03,
+          "arah": -0.71,
+          "ket": "momentum bulanan 30 hari -11.0% — langkah bulanan normal"
         },
         {
           "param": "streak1d",
@@ -4918,41 +4957,41 @@
           "param": "basisPct",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.154,
-          "arah": -0.14,
-          "ket": "basis perp-vs-spot -0.154% — basis normal"
+          "nilai": -0.077,
+          "arah": -0.07,
+          "ket": "basis perp-vs-spot -0.077% — basis normal"
         },
         {
           "param": "jamFunding",
           "domain": "kalender",
           "lapis": "observasi",
-          "nilai": 15.71,
+          "nilai": 15.49,
           "arah": 0,
-          "ket": "15.7 jam menuju pembayaran funding berikutnya — jarak funding normal"
+          "ket": "15.5 jam menuju pembayaran funding berikutnya — jarak funding normal"
         },
         {
           "param": "fundVsBtc",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 0.0075,
+          "nilai": 0.0074,
           "arah": -0.03,
-          "ket": "funding relatif vs BTC +0.0075% — sejajar suhu pasar"
+          "ket": "funding relatif vs BTC +0.0074% — sejajar suhu pasar"
         },
         {
           "param": "lsAkun",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 2.02,
+          "nilai": 2.04,
           "arah": -0.35,
-          "ket": "rasio akun long/short 2.02 (OKX swap ADA) — kerumunan akun LONG ramai: bahan long-squeeze bila harga gagal naik"
+          "ket": "rasio akun long/short 2.04 (OKX swap ADA) — kerumunan akun LONG ramai: bahan long-squeeze bila harga gagal naik"
         },
         {
           "param": "lsTren",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.27,
-          "arah": 0.32,
-          "ket": "kerumunan akun MELEBUR (Δrasio -0.27 sejak 48 jam) — posisi dibongkar cepat: pasar membersihkan kerumunan"
+          "nilai": -0.21,
+          "arah": 0.25,
+          "ket": "kerumunan akun MELEBUR (Δrasio -0.21 sejak 48 jam) — posisi dibongkar cepat: pasar membersihkan kerumunan"
         },
         {
           "param": "lsTaker",
@@ -4966,17 +5005,17 @@
           "param": "bukuGradien",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": -0.099,
-          "arah": -0.18,
-          "ket": "gradien buku: likuiditas ask MENGUMPUL di depan (gerbang jual rapat) — bid depan 85% vs ask depan 95% dari massa 1%"
+          "nilai": -0.142,
+          "arah": -0.26,
+          "ket": "gradien buku: likuiditas ask MENGUMPUL di depan (gerbang jual rapat) — bid depan 85% vs ask depan 99% dari massa 1%"
         },
         {
           "param": "garchSigma",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 3.43,
+          "nilai": 3.42,
           "arah": 0,
-          "ket": "GARCH(1,1): sigma 24 jam ±3.43% — ukuran posisi & lebar stop ditetapkan dari sini"
+          "ket": "GARCH(1,1): sigma 24 jam ±3.42% — ukuran posisi & lebar stop ditetapkan dari sini"
         },
         {
           "param": "betaBTC",
@@ -4998,7 +5037,7 @@
           "param": "pocJarak",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 2.4,
+          "nilai": 2.55,
           "arah": 0.3,
           "ket": "POC volume 48 jam 0.1331146 (di atas harga — magnet tarik naik)"
         },
@@ -5006,8 +5045,8 @@
           "param": "mcPnaik",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 57.5,
-          "arah": 0.18,
+          "nilai": 56.6,
+          "arah": 0.16,
           "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 57% — distribusi condong naik"
         },
         {
@@ -5022,9 +5061,9 @@
           "param": "ixVolAtr",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": -0.219,
-          "arah": -0.22,
-          "ket": "volume×rezim-ATR: -0.219 × persentil 0.37 — volume dibaca di rezim volatilitas normal"
+          "nilai": -0.204,
+          "arah": -0.2,
+          "ket": "volume×rezim-ATR: -0.204 × persentil 0.4 — volume dibaca di rezim volatilitas normal"
         },
         {
           "param": "ixTrenFunding",
@@ -5038,9 +5077,9 @@
           "param": "ixBukuTren",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.038,
-          "arah": 0.04,
-          "ket": "buku×tren1h: -0.096×-0.333 — buku tak memihak"
+          "nilai": 0.046,
+          "arah": 0.05,
+          "ket": "buku×tren1h: -0.116×-0.333 — buku tak memihak"
         },
         {
           "param": "ixDonchianVol",
@@ -5048,7 +5087,7 @@
           "lapis": "observasi",
           "nilai": 0.023,
           "arah": 0.02,
-          "ket": "breakout×volume: donchian -0.097 × volZ -0.219 — konfirmasi tipis"
+          "ket": "breakout×volume: donchian -0.104 × volZ -0.204 — konfirmasi tipis"
         },
         {
           "param": "ixFlowTren",
@@ -5062,20 +5101,20 @@
     },
     {
       "simbol": "AVAX",
-      "harga": 5.91,
+      "harga": 5.914,
       "rezim": "NAIK",
-      "atrPct": 0.78,
+      "atrPct": 0.79,
       "fundingPct": 0.01,
       "oiJuta": 8.4,
-      "oiDeltaPct": 1.4,
+      "oiDeltaPct": 0.33,
       "jumlahParam": 67,
       "konsensus": {
         "momentum": {
-          "arah": -0.11,
+          "arah": -0.17,
           "bicara": 12
         },
         "volatilitas": {
-          "arah": -0.19,
+          "arah": -0.17,
           "bicara": 2
         },
         "aliran": {
@@ -5083,11 +5122,11 @@
           "bicara": 4
         },
         "tren": {
-          "arah": -0.09,
+          "arah": -0.08,
           "bicara": 7
         },
         "relatif": {
-          "arah": -0.29,
+          "arah": -0.27,
           "bicara": 2
         },
         "derivatif": {
@@ -5095,11 +5134,11 @@
           "bicara": 1
         },
         "mikrostruktur": {
-          "arah": -0.27,
+          "arah": -0.08,
           "bicara": 2
         },
         "interaksi": {
-          "arah": 0.09,
+          "arah": 0.08,
           "bicara": 2
         }
       },
@@ -5108,9 +5147,9 @@
           "param": "macd",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": -0.265,
+          "nilai": -0.261,
           "arah": -1,
-          "ket": "MACD histogram -0.265% dari harga dan menyempit — momentum menipis"
+          "ket": "MACD histogram -0.261% dari harga dan menyempit — momentum menipis"
         },
         {
           "param": "adx",
@@ -5124,25 +5163,25 @@
           "param": "bollinger",
           "domain": "volatilitas",
           "lapis": "inti",
-          "nilai": 0.119,
-          "arah": -0.61,
-          "ket": "Bollinger %B 0.12 dalam band · lebar band 2.7%"
+          "nilai": 0.14,
+          "arah": -0.58,
+          "ket": "Bollinger %B 0.14 dalam band · lebar band 2.7%"
         },
         {
           "param": "vwap",
           "domain": "aliran",
           "lapis": "inti",
-          "nilai": -0.96,
-          "arah": -0.87,
-          "ket": "harga di bawah VWAP-24j 5.967321 (-0.96%) — mengapung dekat nilai wajar intraday"
+          "nilai": -0.89,
+          "arah": -0.85,
+          "ket": "harga di bawah VWAP-24j 5.966905 (-0.89%) — mengapung dekat nilai wajar intraday"
         },
         {
           "param": "obv",
           "domain": "aliran",
           "lapis": "inti",
-          "nilai": -0.7,
+          "nilai": -0.6,
           "arah": -0.01,
-          "ket": "OBV 48 jam mengalir KELUAR (-0.7% volume rata-jam) — jual agresif mendominasi"
+          "ket": "OBV 48 jam mengalir KELUAR (-0.6% volume rata-jam) — jual agresif mendominasi"
         },
         {
           "param": "swing",
@@ -5158,31 +5197,31 @@
           "lapis": "inti",
           "nilai": "hammer — ekor bawah panjang, harga rendah DITOLAK",
           "arah": 0.45,
-          "ket": "pola lilin: hammer — ekor bawah panjang, harga rendah DITOLAK (badan 4% rentang lilin)"
+          "ket": "pola lilin: hammer — ekor bawah panjang, harga rendah DITOLAK (badan 10% rentang lilin)"
         },
         {
           "param": "konsist",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": 12,
-          "arah": 0,
-          "ket": "12/24 lilin hijau — keseimbangan dua arah"
+          "nilai": 13,
+          "arah": 0.11,
+          "ket": "13/24 lilin hijau — keseimbangan dua arah"
         },
         {
           "param": "pivot",
           "domain": "tren",
           "lapis": "inti",
           "nilai": 5.956333,
-          "arah": -0.43,
+          "arah": -0.39,
           "ket": "pivot klasik harian: P 5.95633 · R1 6.04267 · S1 5.82667 — harga antara S1 dan P — bias harian ke bawah"
         },
         {
           "param": "relatif",
           "domain": "relatif",
           "lapis": "inti",
-          "nilai": -1.51,
-          "arah": -0.27,
-          "ket": "kekuatan relatif 24 jam: LEBIH LEMAH dari BTC 1.51% (koin -2.12% vs BTC -0.61%) — sekadar mengikuti pasar"
+          "nilai": -1.33,
+          "arah": -0.23,
+          "ket": "kekuatan relatif 24 jam: LEBIH LEMAH dari BTC 1.33% (koin -2.05% vs BTC -0.73%) — sekadar mengikuti pasar"
         },
         {
           "param": "funding",
@@ -5198,7 +5237,7 @@
           "lapis": "inti",
           "nilai": 8.4,
           "arah": 0,
-          "ket": "open interest $8.4 juta · Δ+1.40% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
+          "ket": "open interest $8.4 juta · Δ+0.33% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
         },
         {
           "param": "ema1h",
@@ -5212,57 +5251,57 @@
           "param": "rsi1h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 41.7,
-          "arah": -0.38,
-          "ket": "RSI-14 41.7 — momentum penjual dominan"
+          "nilai": 42.3,
+          "arah": -0.35,
+          "ket": "RSI-14 42.3 — momentum penjual dominan"
         },
         {
           "param": "roc12",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -0.74,
-          "arah": -0.22,
-          "ket": "ROC-12j -0.74% — turun terukur"
+          "nilai": -0.67,
+          "arah": -0.2,
+          "ket": "ROC-12j -0.67% — turun terukur"
         },
         {
           "param": "roc48",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 4.1,
-          "arah": 0.84,
-          "ket": "ROC-48j +4.10% — naik terukur"
+          "nilai": 4.17,
+          "arah": 0.85,
+          "ket": "ROC-48j +4.17% — naik terukur"
         },
         {
           "param": "stoch",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 14.5,
-          "arah": 0.35,
-          "ket": "Stoch %K 14 / %D 11 — jenuh jual · %K menekun turun"
+          "nilai": 16.5,
+          "arah": -0.51,
+          "ket": "Stoch %K 16 / %D 11 — tengah rentang · %K merangkak naik"
         },
         {
           "param": "mfi",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 45.8,
-          "arah": -0.16,
-          "ket": "MFI-14 46 — arus seimbang"
+          "nilai": 45.2,
+          "arah": -0.19,
+          "ket": "MFI-14 45 — arus seimbang"
         },
         {
           "param": "cci",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -141,
-          "arah": -0.88,
-          "ket": "CCI-20 -141 — di bawah rata statistik"
+          "nilai": -137,
+          "arah": -0.85,
+          "ket": "CCI-20 -137 — di bawah rata statistik"
         },
         {
           "param": "jarakEkstrem",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": -2.61,
-          "arah": 0.26,
-          "ket": "jarak 10 hari: −5.3% dari puncak / +7.9% dari lantai — ruang gerak dua arah masih lebar"
+          "nilai": -2.74,
+          "arah": 0.27,
+          "ket": "jarak 10 hari: −5.2% dari puncak / +7.9% dari lantai — ruang gerak dua arah masih lebar"
         },
         {
           "param": "atrPctile",
@@ -5276,17 +5315,17 @@
           "param": "volZ",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": -0.72,
-          "arah": 0.33,
-          "ket": "volume 24 jam -0.72σ dari rata 30 hari, taker-buy 49% — volume tenang"
+          "nilai": -0.7,
+          "arah": 0.32,
+          "ket": "volume 24 jam -0.70σ dari rata 30 hari, taker-buy 49% — volume tenang"
         },
         {
           "param": "bodyRatio",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.35,
-          "arah": -0.19,
-          "ket": "rata badan lilin 35% rentang, 6/12 hijau — lilin normal"
+          "nilai": 0.36,
+          "arah": -0.18,
+          "ket": "rata badan lilin 36% rentang, 7/12 hijau — lilin normal"
         },
         {
           "param": "ema4h",
@@ -5300,25 +5339,25 @@
           "param": "macd4h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.328,
+          "nilai": 0.332,
           "arah": 0.3,
-          "ket": "MACD 4h: histogram +0.328% harga — menyempit — momentum menipis; rangka waktu besar bullish"
+          "ket": "MACD 4h: histogram +0.332% harga — menyempit — momentum menipis; rangka waktu besar bullish"
         },
         {
           "param": "rsi4h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 52.5,
-          "arah": 0.11,
-          "ket": "RSI-14 52.5 — netral"
+          "nilai": 52.8,
+          "arah": 0.13,
+          "ket": "RSI-14 52.8 — netral"
         },
         {
           "param": "bb4h",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 0.645,
-          "arah": 0.23,
-          "ket": "Bollinger %B 4h 0.64 dalam band · lebar band 9.3%"
+          "nilai": 0.652,
+          "arah": 0.24,
+          "ket": "Bollinger %B 4h 0.65 dalam band · lebar band 9.3%"
         },
         {
           "param": "swing4h",
@@ -5340,9 +5379,9 @@
           "param": "atrRatio",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 2.46,
+          "nilai": 2.44,
           "arah": 0,
-          "ket": "ATR 4h ≈ 1.97% vs 1h 0.80% (2.5×) — volatilitas membesar di rangka waktu besar"
+          "ket": "ATR 4h ≈ 1.97% vs 1h 0.80% (2.4×) — volatilitas membesar di rangka waktu besar"
         },
         {
           "param": "fundRata3",
@@ -5364,49 +5403,49 @@
           "param": "bukuImbalans",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": -0.011,
-          "arah": -0.02,
-          "ket": "buku 1%: ASK menumpuk 1% (imbalance -0.01) — buku seimbang — arah dari aliran, bukan tumpukan"
+          "nilai": 0.028,
+          "arah": 0.04,
+          "ket": "buku 1%: BID menumpuk 3% (imbalance +0.03) — buku seimbang — arah dari aliran, bukan tumpukan"
         },
         {
           "param": "bukuSpread",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 3.4,
+          "nilai": 1.7,
           "arah": 0,
-          "ket": "spread 3.4 bps — normal"
+          "ket": "spread 1.7 bps — sangat rapat: institusi standby"
         },
         {
           "param": "bukuKedalaman",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.76,
-          "arah": -0.19,
-          "ket": "kedalaman 50 level: $132rb bid vs $174rb ask (rasio 0.76) — kedalaman berimbang"
+          "nilai": 1.06,
+          "arah": 0.05,
+          "ket": "kedalaman 50 level: $143rb bid vs $136rb ask (rasio 1.06) — kedalaman berimbang"
         },
         {
           "param": "bukuDinding",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 5.934,
+          "nilai": 5.931,
           "arah": -0.35,
-          "ket": "dinding terbesar DI SISI ASK $26rb di 5.934000 (0.39% dari mid) — dinding dekat: magnet pergerakan jangka pendek"
+          "ket": "dinding terbesar DI SISI ASK $31rb di 5.931000 (0.31% dari mid) — dinding dekat: magnet pergerakan jangka pendek"
         },
         {
           "param": "persenChg",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": -2.75,
-          "arah": -0.32,
-          "ket": "perubahan 24j -2.75% — persentil 17 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.00%"
+          "nilai": -2.59,
+          "arah": -0.3,
+          "ket": "perubahan 24j -2.59% — persentil 20 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.06%"
         },
         {
           "param": "persenVol",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": 12.9,
+          "nilai": 12.8,
           "arah": 0,
-          "ket": "volume swap 24j $12.9jt — persentil 91 dari kawasan (pusat perhatian dana hari ini)"
+          "ket": "volume swap 24j $12.8jt — persentil 91 dari kawasan (pusat perhatian dana hari ini)"
         },
         {
           "param": "sesi",
@@ -5444,23 +5483,23 @@
           "param": "rsi1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 45.9,
-          "arah": -0.19,
-          "ket": "RSI-14 harian 45.9 — netral"
+          "nilai": 46,
+          "arah": -0.18,
+          "ket": "RSI-14 harian 46.0 — netral"
         },
         {
           "param": "macd1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 1.479,
+          "nilai": 1.482,
           "arah": 0.3,
-          "ket": "MACD harian: histogram +1.479% harga — momentum harian bullish; rangka waktu besar ikut bicara"
+          "ket": "MACD harian: histogram +1.482% harga — momentum harian bullish; rangka waktu besar ikut bicara"
         },
         {
           "param": "donchian30d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 49.9,
+          "nilai": 50.2,
           "arah": 0,
           "ket": "posisi 50% rentang 30 hari (Donchian) — tengah rentang"
         },
@@ -5468,17 +5507,17 @@
           "param": "jarak90d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 87.78,
+          "nilai": 87.59,
           "arah": -1,
-          "ket": "kuartalan: −103.2% dari puncak 90 hari / +15.4% dari lantai — ruang dua arah lebar dalam skala kuartal"
+          "ket": "kuartalan: −103.0% dari puncak 90 hari / +15.5% dari lantai — ruang dua arah lebar dalam skala kuartal"
         },
         {
           "param": "momen30d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -10.89,
+          "nilai": -10.83,
           "arah": -0.7,
-          "ket": "momentum bulanan 30 hari -10.9% — langkah bulanan normal"
+          "ket": "momentum bulanan 30 hari -10.8% — langkah bulanan normal"
         },
         {
           "param": "streak1d",
@@ -5500,41 +5539,41 @@
           "param": "basisPct",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.085,
-          "arah": -0.08,
-          "ket": "basis perp-vs-spot -0.085% — basis normal"
+          "nilai": -0.101,
+          "arah": -0.09,
+          "ket": "basis perp-vs-spot -0.101% — basis normal"
         },
         {
           "param": "jamFunding",
           "domain": "kalender",
           "lapis": "observasi",
-          "nilai": 15.71,
+          "nilai": 15.49,
           "arah": 0,
-          "ket": "15.7 jam menuju pembayaran funding berikutnya — jarak funding normal"
+          "ket": "15.5 jam menuju pembayaran funding berikutnya — jarak funding normal"
         },
         {
           "param": "fundVsBtc",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 0.0075,
+          "nilai": 0.0074,
           "arah": -0.03,
-          "ket": "funding relatif vs BTC +0.0075% — sejajar suhu pasar"
+          "ket": "funding relatif vs BTC +0.0074% — sejajar suhu pasar"
         },
         {
           "param": "lsAkun",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 1.7,
+          "nilai": 1.69,
           "arah": -0.12,
-          "ket": "rasio akun long/short 1.70 (OKX swap AVAX) — akun long lebih ramai"
+          "ket": "rasio akun long/short 1.69 (OKX swap AVAX) — akun long lebih ramai"
         },
         {
           "param": "lsTren",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.09,
-          "arah": 0.11,
-          "ket": "kerumunan akun MELEBUR (Δrasio -0.09 sejak 48 jam) — keanggotaan kerumunan stabil"
+          "nilai": -0.12,
+          "arah": 0.14,
+          "ket": "kerumunan akun MELEBUR (Δrasio -0.12 sejak 48 jam) — keanggotaan kerumunan stabil"
         },
         {
           "param": "lsTaker",
@@ -5548,9 +5587,9 @@
           "param": "bukuGradien",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.004,
-          "arah": 0.01,
-          "ket": "gradien buku: distribusi merata — bid depan 14% vs ask depan 13% dari massa 1%"
+          "nilai": 0.11,
+          "arah": 0.2,
+          "ket": "gradien buku: likuiditas bid MENGUMPUL di depan (pertahanan rapat di harga) — bid depan 21% vs ask depan 10% dari massa 1%"
         },
         {
           "param": "garchSigma",
@@ -5580,7 +5619,7 @@
           "param": "pocJarak",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 0.9,
+          "nilai": 0.83,
           "arah": 0.3,
           "ket": "POC volume 48 jam 5.963042 (di atas harga — magnet tarik naik)"
         },
@@ -5588,9 +5627,9 @@
           "param": "mcPnaik",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 55.4,
-          "arah": 0.13,
-          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 55% — distribusi condong naik"
+          "nilai": 54,
+          "arah": 0.1,
+          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 54% — koin flip statistik"
         },
         {
           "param": "ixFundingOI",
@@ -5604,9 +5643,9 @@
           "param": "ixVolAtr",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.329,
-          "arah": 0.33,
-          "ket": "volume×rezim-ATR: 0.329 × persentil 0.31 — volume dibaca di rezim volatilitas normal"
+          "nilai": 0.319,
+          "arah": 0.32,
+          "ket": "volume×rezim-ATR: 0.319 × persentil 0.31 — volume dibaca di rezim volatilitas normal"
         },
         {
           "param": "ixTrenFunding",
@@ -5620,17 +5659,17 @@
           "param": "ixBukuTren",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.007,
-          "arah": 0.01,
-          "ket": "buku×tren1h: -0.018×-0.333 — buku tak memihak"
+          "nilai": -0.018,
+          "arah": -0.02,
+          "ket": "buku×tren1h: 0.044×-0.333 — buku tak memihak"
         },
         {
           "param": "ixDonchianVol",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0,
+          "nilai": 0.001,
           "arah": 0,
-          "ket": "breakout×volume: donchian -0.001 × volZ 0.329 — konfirmasi tipis"
+          "ket": "breakout×volume: donchian 0.003 × volZ 0.319 — konfirmasi tipis"
         },
         {
           "param": "ixFlowTren",
@@ -5644,44 +5683,44 @@
     },
     {
       "simbol": "LINK",
-      "harga": 7.863,
+      "harga": 7.867,
       "rezim": "NAIK",
-      "atrPct": 0.85,
+      "atrPct": 0.86,
       "fundingPct": 0.0095,
       "oiJuta": 16.3,
-      "oiDeltaPct": 0.52,
+      "oiDeltaPct": -0.11,
       "jumlahParam": 67,
       "konsensus": {
         "momentum": {
-          "arah": -0.24,
-          "bicara": 9
+          "arah": -0.11,
+          "bicara": 11
         },
         "volatilitas": {
-          "arah": -0.02,
+          "arah": -0.01,
           "bicara": 3
         },
         "aliran": {
-          "arah": -0.23,
+          "arah": -0.22,
           "bicara": 4
         },
-        "tren": {
-          "arah": -0.1,
-          "bicara": 7
-        },
         "relatif": {
-          "arah": -0.23,
+          "arah": -0.21,
           "bicara": 2
         },
+        "tren": {
+          "arah": -0.09,
+          "bicara": 6
+        },
         "mikrostruktur": {
-          "arah": -0.35,
-          "bicara": 1
+          "arah": 0.34,
+          "bicara": 2
         },
         "derivatif": {
           "arah": -0.35,
           "bicara": 1
         },
         "interaksi": {
-          "arah": 0.22,
+          "arah": 0.2,
           "bicara": 1
         }
       },
@@ -5690,33 +5729,33 @@
           "param": "macd",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": -0.231,
+          "nilai": -0.228,
           "arah": -1,
-          "ket": "MACD histogram -0.231% dari harga dan menyempit — momentum menipis"
+          "ket": "MACD histogram -0.228% dari harga dan menyempit — momentum menipis"
         },
         {
           "param": "adx",
           "domain": "tren",
           "lapis": "inti",
-          "nilai": 18.9,
-          "arah": -0.11,
-          "ket": "ADX 19 — pasar lisah, arah lemah · +DI 20 vs −DI 26 (penjual mengendalikan arah)"
+          "nilai": 18.8,
+          "arah": -0.1,
+          "ket": "ADX 19 — pasar lisah, arah lemah · +DI 21 vs −DI 25 (penjual mengendalikan arah)"
         },
         {
           "param": "bollinger",
           "domain": "volatilitas",
           "lapis": "inti",
-          "nilai": 0.154,
-          "arah": -0.55,
-          "ket": "Bollinger %B 0.15 dalam band · lebar band 2.5%"
+          "nilai": 0.171,
+          "arah": -0.53,
+          "ket": "Bollinger %B 0.17 dalam band · lebar band 2.5%"
         },
         {
           "param": "vwap",
           "domain": "aliran",
           "lapis": "inti",
-          "nilai": -0.77,
-          "arah": -0.79,
-          "ket": "harga di bawah VWAP-24j 7.924291 (-0.77%) — mengapung dekat nilai wajar intraday"
+          "nilai": -0.72,
+          "arah": -0.76,
+          "ket": "harga di bawah VWAP-24j 7.923687 (-0.72%) — mengapung dekat nilai wajar intraday"
         },
         {
           "param": "obv",
@@ -5738,9 +5777,9 @@
           "param": "pola",
           "domain": "momentum",
           "lapis": "inti",
-          "nilai": "tanpa pola menonjol — lilin biasa",
-          "arah": 0,
-          "ket": "pola lilin: tanpa pola menonjol — lilin biasa (badan 45% rentang lilin)"
+          "nilai": "bullish engulfing — jual habis ditelan beli, pembalikan intraday",
+          "arah": 0.7,
+          "ket": "pola lilin: bullish engulfing — jual habis ditelan beli, pembalikan intraday (badan 44% rentang lilin)"
         },
         {
           "param": "konsist",
@@ -5755,16 +5794,16 @@
           "domain": "tren",
           "lapis": "inti",
           "nilai": 7.892667,
-          "arah": -0.17,
+          "arah": -0.15,
           "ket": "pivot klasik harian: P 7.89267 · R1 8.04433 · S1 7.69933 — harga antara S1 dan P — bias harian ke bawah"
         },
         {
           "param": "relatif",
           "domain": "relatif",
           "lapis": "inti",
-          "nilai": -1.08,
-          "arah": -0.19,
-          "ket": "kekuatan relatif 24 jam: LEBIH LEMAH dari BTC 1.08% (koin -1.69% vs BTC -0.61%) — sekadar mengikuti pasar"
+          "nilai": -0.91,
+          "arah": -0.16,
+          "ket": "kekuatan relatif 24 jam: LEBIH LEMAH dari BTC 0.91% (koin -1.64% vs BTC -0.73%) — sekadar mengikuti pasar"
         },
         {
           "param": "funding",
@@ -5780,7 +5819,7 @@
           "lapis": "inti",
           "nilai": 16.3,
           "arah": 0,
-          "ket": "open interest $16.3 juta · Δ+0.52% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
+          "ket": "open interest $16.3 juta · Δ-0.11% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
         },
         {
           "param": "ema1h",
@@ -5794,55 +5833,55 @@
           "param": "rsi1h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 44.8,
-          "arah": -0.24,
-          "ket": "RSI-14 44.8 — momentum penjual dominan"
+          "nilai": 45.2,
+          "arah": -0.22,
+          "ket": "RSI-14 45.2 — netral"
         },
         {
           "param": "roc12",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -0.56,
-          "arah": -0.17,
-          "ket": "ROC-12j -0.56% — turun terukur"
+          "nilai": -0.51,
+          "arah": -0.15,
+          "ket": "ROC-12j -0.51% — turun terukur"
         },
         {
           "param": "roc48",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 2.82,
-          "arah": 0.69,
-          "ket": "ROC-48j +2.82% — naik terukur"
+          "nilai": 2.88,
+          "arah": 0.7,
+          "ket": "ROC-48j +2.88% — naik terukur"
         },
         {
           "param": "stoch",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 20.9,
-          "arah": -0.41,
-          "ket": "Stoch %K 21 / %D 15 — tengah rentang · %K merangkak naik"
+          "nilai": 22.3,
+          "arah": -0.38,
+          "ket": "Stoch %K 22 / %D 16 — tengah rentang · %K merangkak naik"
         },
         {
           "param": "mfi",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 32.9,
-          "arah": -0.66,
-          "ket": "MFI-14 33 — arus keluar dominan"
+          "nilai": 34,
+          "arah": -0.62,
+          "ket": "MFI-14 34 — arus keluar dominan"
         },
         {
           "param": "cci",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -129,
-          "arah": -0.81,
-          "ket": "CCI-20 -129 — di bawah rata statistik"
+          "nilai": -122,
+          "arah": -0.76,
+          "ket": "CCI-20 -122 — di bawah rata statistik"
         },
         {
           "param": "jarakEkstrem",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": -11.43,
+          "nilai": -11.53,
           "arah": 1,
           "ket": "jarak 10 hari: −3.2% dari puncak / +14.7% dari lantai — ruang gerak dua arah masih lebar"
         },
@@ -5852,15 +5891,15 @@
           "lapis": "observasi",
           "nilai": 0.26,
           "arah": 0,
-          "ket": "ATR14 0.89% harga — persentil 26 dari ~35 pengukuran 10 hari: volatilitas normal"
+          "ket": "ATR14 0.90% harga — persentil 26 dari ~35 pengukuran 10 hari: volatilitas normal"
         },
         {
           "param": "volZ",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": -0.48,
-          "arah": 0.22,
-          "ket": "volume 24 jam -0.48σ dari rata 30 hari, taker-buy 48% — volume tenang"
+          "nilai": -0.45,
+          "arah": 0.2,
+          "ket": "volume 24 jam -0.45σ dari rata 30 hari, taker-buy 48% — volume tenang"
         },
         {
           "param": "bodyRatio",
@@ -5882,25 +5921,25 @@
           "param": "macd4h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.133,
+          "nilai": 0.136,
           "arah": 0.28,
-          "ket": "MACD 4h: histogram +0.133% harga — menyempit — momentum menipis; rangka waktu besar bullish"
+          "ket": "MACD 4h: histogram +0.136% harga — menyempit — momentum menipis; rangka waktu besar bullish"
         },
         {
           "param": "rsi4h",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 53.2,
-          "arah": 0.15,
-          "ket": "RSI-14 53.2 — netral"
+          "nilai": 53.4,
+          "arah": 0.16,
+          "ket": "RSI-14 53.4 — netral"
         },
         {
           "param": "bb4h",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 0.628,
-          "arah": 0.2,
-          "ket": "Bollinger %B 4h 0.63 dalam band · lebar band 6.5%"
+          "nilai": 0.636,
+          "arah": 0.22,
+          "ket": "Bollinger %B 4h 0.64 dalam band · lebar band 6.5%"
         },
         {
           "param": "swing4h",
@@ -5922,9 +5961,9 @@
           "param": "atrRatio",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 2.21,
+          "nilai": 2.19,
           "arah": 0,
-          "ket": "ATR 4h ≈ 1.97% vs 1h 0.89% (2.2×) — volatilitas membesar di rangka waktu besar"
+          "ket": "ATR 4h ≈ 1.97% vs 1h 0.90% (2.2×) — volatilitas membesar di rangka waktu besar"
         },
         {
           "param": "fundRata3",
@@ -5938,49 +5977,49 @@
           "param": "fundTren",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 0.0023,
+          "nilai": 0.0024,
           "arah": -0.02,
-          "ket": "funding MEMANAS (+0.0023% vs rata3) — tingkat keanggotaan kerumunan stabil"
+          "ket": "funding MEMANAS (+0.0024% vs rata3) — tingkat keanggotaan kerumunan stabil"
         },
         {
           "param": "bukuImbalans",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.045,
-          "arah": 0.07,
-          "ket": "buku 1%: BID menumpuk 5% (imbalance +0.05) — buku seimbang — arah dari aliran, bukan tumpukan"
+          "nilai": 0.021,
+          "arah": 0.03,
+          "ket": "buku 1%: BID menumpuk 2% (imbalance +0.02) — buku seimbang — arah dari aliran, bukan tumpukan"
         },
         {
           "param": "bukuSpread",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 2.5,
+          "nilai": 1.3,
           "arah": 0,
-          "ket": "spread 2.5 bps — sangat rapat: institusi standby"
+          "ket": "spread 1.3 bps — sangat rapat: institusi standby"
         },
         {
           "param": "bukuKedalaman",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 1.09,
-          "arah": 0.07,
-          "ket": "kedalaman 50 level: $216rb bid vs $197rb ask (rasio 1.09) — kedalaman berimbang"
+          "nilai": 1.04,
+          "arah": 0.03,
+          "ket": "kedalaman 50 level: $220rb bid vs $211rb ask (rasio 1.04) — kedalaman berimbang"
         },
         {
           "param": "bukuDinding",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 7.891,
-          "arah": -0.35,
-          "ket": "dinding terbesar DI SISI ASK $60rb di 7.891000 (0.34% dari mid) — dinding dekat: magnet pergerakan jangka pendek"
+          "nilai": 7.837,
+          "arah": 0.35,
+          "ket": "dinding terbesar DI SISI BID $37rb di 7.837000 (0.35% dari mid) — dinding dekat: magnet pergerakan jangka pendek"
         },
         {
           "param": "persenChg",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": -2.24,
+          "nilai": -2.18,
           "arah": -0.26,
-          "ket": "perubahan 24j -2.24% — persentil 26 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.00%"
+          "ket": "perubahan 24j -2.18% — persentil 28 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.06%"
         },
         {
           "param": "persenVol",
@@ -6034,23 +6073,23 @@
           "param": "macd1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 1.982,
+          "nilai": 1.984,
           "arah": 0.3,
-          "ket": "MACD harian: histogram +1.982% harga — momentum harian bullish; rangka waktu besar ikut bicara"
+          "ket": "MACD harian: histogram +1.984% harga — momentum harian bullish; rangka waktu besar ikut bicara"
         },
         {
           "param": "donchian30d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 38.3,
-          "arah": -0.19,
+          "nilai": 38.4,
+          "arah": -0.18,
           "ket": "posisi 38% rentang 30 hari (Donchian) — kawasan bawah rentang: tekanan berlanjut"
         },
         {
           "param": "jarak90d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 85.98,
+          "nilai": 85.88,
           "arah": -1,
           "ket": "kuartalan: −100.6% dari puncak 90 hari / +14.7% dari lantai — ruang dua arah lebar dalam skala kuartal"
         },
@@ -6058,9 +6097,9 @@
           "param": "momen30d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -13.17,
+          "nilai": -13.14,
           "arah": -0.78,
-          "ket": "momentum bulanan 30 hari -13.2% — langkah bulanan normal"
+          "ket": "momentum bulanan 30 hari -13.1% — langkah bulanan normal"
         },
         {
           "param": "streak1d",
@@ -6082,17 +6121,17 @@
           "param": "basisPct",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.089,
-          "arah": -0.08,
-          "ket": "basis perp-vs-spot -0.089% — basis normal"
+          "nilai": -0.114,
+          "arah": -0.1,
+          "ket": "basis perp-vs-spot -0.114% — basis normal"
         },
         {
           "param": "jamFunding",
           "domain": "kalender",
           "lapis": "observasi",
-          "nilai": 15.71,
+          "nilai": 15.49,
           "arah": 0,
-          "ket": "15.7 jam menuju pembayaran funding berikutnya — jarak funding normal"
+          "ket": "15.5 jam menuju pembayaran funding berikutnya — jarak funding normal"
         },
         {
           "param": "fundVsBtc",
@@ -6106,17 +6145,17 @@
           "param": "lsAkun",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": 2.14,
+          "nilai": 2.13,
           "arah": -0.35,
-          "ket": "rasio akun long/short 2.14 (OKX swap LINK) — kerumunan akun LONG ramai: bahan long-squeeze bila harga gagal naik"
+          "ket": "rasio akun long/short 2.13 (OKX swap LINK) — kerumunan akun LONG ramai: bahan long-squeeze bila harga gagal naik"
         },
         {
           "param": "lsTren",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.09,
-          "arah": 0.11,
-          "ket": "kerumunan akun MELEBUR (Δrasio -0.09 sejak 48 jam) — keanggotaan kerumunan stabil"
+          "nilai": -0.08,
+          "arah": 0.1,
+          "ket": "kerumunan akun MELEBUR (Δrasio -0.08 sejak 48 jam) — keanggotaan kerumunan stabil"
         },
         {
           "param": "lsTaker",
@@ -6130,9 +6169,9 @@
           "param": "bukuGradien",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.003,
-          "arah": 0.01,
-          "ket": "gradien buku: distribusi merata — bid depan 9% vs ask depan 8% dari massa 1%"
+          "nilai": 0.181,
+          "arah": 0.33,
+          "ket": "gradien buku: likuiditas bid MENGUMPUL di depan (pertahanan rapat di harga) — bid depan 21% vs ask depan 3% dari massa 1%"
         },
         {
           "param": "garchSigma",
@@ -6146,9 +6185,9 @@
           "param": "betaBTC",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": 0.84,
+          "nilai": 0.83,
           "arah": 0,
-          "ket": "beta vs BTC 90 jam 0.84 (R² 0.73) — bergerak seiring pasar"
+          "ket": "beta vs BTC 90 jam 0.83 (R² 0.73) — bergerak seiring pasar"
         },
         {
           "param": "divRSI",
@@ -6162,7 +6201,7 @@
           "param": "pocJarak",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 1.95,
+          "nilai": 1.9,
           "arah": 0.3,
           "ket": "POC volume 48 jam 8.016437 (di atas harga — magnet tarik naik)"
         },
@@ -6170,8 +6209,8 @@
           "param": "mcPnaik",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 62.4,
-          "arah": 0.3,
+          "nilai": 61.5,
+          "arah": 0.28,
           "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 62% — distribusi condong naik"
         },
         {
@@ -6186,9 +6225,9 @@
           "param": "ixVolAtr",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.219,
-          "arah": 0.22,
-          "ket": "volume×rezim-ATR: 0.219 × persentil 0.26 — volume dibaca di rezim volatilitas normal"
+          "nilai": 0.203,
+          "arah": 0.2,
+          "ket": "volume×rezim-ATR: 0.203 × persentil 0.26 — volume dibaca di rezim volatilitas normal"
         },
         {
           "param": "ixTrenFunding",
@@ -6202,17 +6241,17 @@
           "param": "ixBukuTren",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": -0.029,
-          "arah": -0.03,
-          "ket": "buku×tren1h: 0.072×-0.333 — buku tak memihak"
+          "nilai": -0.014,
+          "arah": -0.01,
+          "ket": "buku×tren1h: 0.034×-0.333 — buku tak memihak"
         },
         {
           "param": "ixDonchianVol",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": -0.045,
+          "nilai": -0.041,
           "arah": -0.04,
-          "ket": "breakout×volume: donchian -0.187 × volZ 0.219 — konfirmasi tipis"
+          "ket": "breakout×volume: donchian -0.185 × volZ 0.203 — konfirmasi tipis"
         },
         {
           "param": "ixFlowTren",
@@ -6229,9 +6268,9 @@
       "harga": 0.2861,
       "rezim": "NAIK",
       "atrPct": 0.15,
-      "fundingPct": -0.0028,
+      "fundingPct": -0.0026,
       "oiJuta": 16.5,
-      "oiDeltaPct": 0.13,
+      "oiDeltaPct": 0.01,
       "jumlahParam": 67,
       "konsensus": {
         "momentum": {
@@ -6247,19 +6286,19 @@
           "bicara": 10
         },
         "volatilitas": {
-          "arah": 0.28,
+          "arah": 0.23,
           "bicara": 2
         },
         "mikrostruktur": {
-          "arah": 0.17,
-          "bicara": 4
+          "arah": 0.48,
+          "bicara": 3
         },
         "derivatif": {
           "arah": -0.18,
           "bicara": 1
         },
         "interaksi": {
-          "arah": -0.16,
+          "arah": -0.03,
           "bicara": 2
         }
       },
@@ -6294,15 +6333,15 @@
           "lapis": "inti",
           "nilai": -0.03,
           "arah": -0.04,
-          "ket": "harga di bawah VWAP-24j 0.2861773 (-0.03%) — mengapung dekat nilai wajar intraday"
+          "ket": "harga di bawah VWAP-24j 0.2861770 (-0.03%) — mengapung dekat nilai wajar intraday"
         },
         {
           "param": "obv",
           "domain": "aliran",
           "lapis": "inti",
-          "nilai": 19,
+          "nilai": 19.1,
           "arah": 0.19,
-          "ket": "OBV 48 jam mengalir MASUK (19.0% volume rata-jam) — beli agresif mendominasi"
+          "ket": "OBV 48 jam mengalir MASUK (19.1% volume rata-jam) — beli agresif mendominasi"
         },
         {
           "param": "swing",
@@ -6340,17 +6379,17 @@
           "param": "relatif",
           "domain": "relatif",
           "lapis": "inti",
-          "nilai": 0.23,
-          "arah": 0.04,
-          "ket": "kekuatan relatif 24 jam: LEBIH KUAT dari BTC 0.23% (koin -0.38% vs BTC -0.61%) — sekadar mengikuti pasar"
+          "nilai": 0.34,
+          "arah": 0.06,
+          "ket": "kekuatan relatif 24 jam: LEBIH KUAT dari BTC 0.34% (koin -0.38% vs BTC -0.73%) — sekadar mengikuti pasar"
         },
         {
           "param": "funding",
           "domain": "derivatif",
           "lapis": "inti",
-          "nilai": -0.0028,
+          "nilai": -0.0026,
           "arah": 0,
-          "ket": "funding futures -0.0028% per interval — short membayar — bearish tidak ramai"
+          "ket": "funding futures -0.0026% per interval — short membayar — bearish tidak ramai"
         },
         {
           "param": "oi",
@@ -6358,7 +6397,7 @@
           "lapis": "inti",
           "nilai": 16.5,
           "arah": 0,
-          "ket": "open interest $16.5 juta · Δ+0.13% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
+          "ket": "open interest $16.5 juta · Δ+0.01% sejak denyut lalu — OI stabil — posisi tidak berputar berat"
         },
         {
           "param": "ema1h",
@@ -6404,8 +6443,8 @@
           "param": "mfi",
           "domain": "aliran",
           "lapis": "observasi",
-          "nilai": 49.2,
-          "arah": -0.03,
+          "nilai": 49.5,
+          "arah": -0.02,
           "ket": "MFI-14 49 — arus seimbang"
         },
         {
@@ -6516,49 +6555,49 @@
           "param": "fundTren",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.0021,
+          "nilai": -0.0018,
           "arah": 0.02,
-          "ket": "funding MENDINGIN (-0.0021% vs rata3) — tingkat keanggotaan kerumunan stabil"
+          "ket": "funding MENDINGIN (-0.0018% vs rata3) — tingkat keanggotaan kerumunan stabil"
         },
         {
           "param": "bukuImbalans",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.144,
-          "arah": 0.23,
-          "ket": "buku 1%: BID menumpuk 14% (imbalance +0.14) — buku seimbang — arah dari aliran, bukan tumpukan"
+          "nilai": 0.282,
+          "arah": 0.45,
+          "ket": "buku 1%: BID menumpuk 28% (imbalance +0.28) — beli sedikit unggul"
         },
         {
           "param": "bukuSpread",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 1,
+          "nilai": 0.7,
           "arah": 0,
-          "ket": "spread 1.0 bps — sangat rapat: institusi standby"
+          "ket": "spread 0.7 bps — sangat rapat: institusi standby"
         },
         {
           "param": "bukuKedalaman",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 1.34,
-          "arah": 0.27,
-          "ket": "kedalaman 50 level: $77rb bid vs $57rb ask (rasio 1.34) — kedalaman berimbang"
+          "nilai": 1.79,
+          "arah": 0.63,
+          "ket": "kedalaman 50 level: $101rb bid vs $57rb ask (rasio 1.79) — amunisi beli jauh lebih tebal"
         },
         {
           "param": "bukuDinding",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": 0.28584,
+          "nilai": 0.28587,
           "arah": 0.35,
-          "ket": "dinding terbesar DI SISI BID $16rb di 0.2858400 (0.08% dari mid) — dinding dekat: magnet pergerakan jangka pendek"
+          "ket": "dinding terbesar DI SISI BID $20rb di 0.2858700 (0.07% dari mid) — dinding dekat: magnet pergerakan jangka pendek"
         },
         {
           "param": "persenChg",
           "domain": "relatif",
           "lapis": "observasi",
-          "nilai": -0.25,
+          "nilai": -0.21,
           "arah": -0.03,
-          "ket": "perubahan 24j -0.25% — persentil 69 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.00%"
+          "ket": "perubahan 24j -0.21% — persentil 71 dari 561 swap USDT OKX (tengah kawanan); median pasar -1.06%"
         },
         {
           "param": "persenVol",
@@ -6604,23 +6643,23 @@
           "param": "rsi1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 53.1,
+          "nilai": 53.2,
           "arah": 0.14,
-          "ket": "RSI-14 harian 53.1 — netral"
+          "ket": "RSI-14 harian 53.2 — netral"
         },
         {
           "param": "macd1d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": 0.856,
+          "nilai": 0.858,
           "arah": 0.3,
-          "ket": "MACD harian: histogram +0.856% harga — momentum harian bullish; rangka waktu besar ikut bicara"
+          "ket": "MACD harian: histogram +0.858% harga — momentum harian bullish; rangka waktu besar ikut bicara"
         },
         {
           "param": "donchian30d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 61,
+          "nilai": 61.2,
           "arah": 0.18,
           "ket": "posisi 61% rentang 30 hari (Donchian) — kawasan atas rentang: kekuatan berlanjut"
         },
@@ -6628,17 +6667,17 @@
           "param": "jarak90d",
           "domain": "tren",
           "lapis": "observasi",
-          "nilai": 16.54,
+          "nilai": 16.46,
           "arah": -0.66,
-          "ket": "kuartalan: −27.8% dari puncak 90 hari / +11.2% dari lantai — ruang dua arah lebar dalam skala kuartal"
+          "ket": "kuartalan: −27.7% dari puncak 90 hari / +11.3% dari lantai — ruang dua arah lebar dalam skala kuartal"
         },
         {
           "param": "momen30d",
           "domain": "momentum",
           "lapis": "observasi",
-          "nilai": -5.95,
+          "nilai": -5.92,
           "arah": -0.44,
-          "ket": "momentum bulanan 30 hari -6.0% — langkah bulanan normal"
+          "ket": "momentum bulanan 30 hari -5.9% — langkah bulanan normal"
         },
         {
           "param": "streak1d",
@@ -6660,25 +6699,25 @@
           "param": "basisPct",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.073,
-          "arah": -0.07,
-          "ket": "basis perp-vs-spot -0.073% — basis normal"
+          "nilai": -0.063,
+          "arah": -0.06,
+          "ket": "basis perp-vs-spot -0.063% — basis normal"
         },
         {
           "param": "jamFunding",
           "domain": "kalender",
           "lapis": "observasi",
-          "nilai": 15.71,
+          "nilai": 15.49,
           "arah": 0,
-          "ket": "15.7 jam menuju pembayaran funding berikutnya — jarak funding normal"
+          "ket": "15.5 jam menuju pembayaran funding berikutnya — jarak funding normal"
         },
         {
           "param": "fundVsBtc",
           "domain": "derivatif",
           "lapis": "observasi",
-          "nilai": -0.0053,
+          "nilai": -0.0052,
           "arah": 0.02,
-          "ket": "funding relatif vs BTC -0.0053% — sejajar suhu pasar"
+          "ket": "funding relatif vs BTC -0.0052% — sejajar suhu pasar"
         },
         {
           "param": "lsAkun",
@@ -6708,9 +6747,9 @@
           "param": "bukuGradien",
           "domain": "mikrostruktur",
           "lapis": "observasi",
-          "nilai": -0.084,
-          "arah": -0.15,
-          "ket": "gradien buku: likuiditas ask MENGUMPUL di depan (gerbang jual rapat) — bid depan 17% vs ask depan 25% dari massa 1%"
+          "nilai": -0.023,
+          "arah": -0.04,
+          "ket": "gradien buku: distribusi merata — bid depan 17% vs ask depan 19% dari massa 1%"
         },
         {
           "param": "garchSigma",
@@ -6748,9 +6787,9 @@
           "param": "mcPnaik",
           "domain": "volatilitas",
           "lapis": "observasi",
-          "nilai": 60.7,
-          "arah": 0.26,
-          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 61% — distribusi condong naik"
+          "nilai": 57.3,
+          "arah": 0.17,
+          "ket": "Monte Carlo 2.000 lintasan: peluang naik dalam 24 jam 57% — distribusi condong naik"
         },
         {
           "param": "ixFundingOI",
@@ -6780,17 +6819,17 @@
           "param": "ixBukuTren",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": 0.277,
-          "arah": 0.28,
-          "ket": "buku×tren1h: 0.231×1 — buku mengiyakan tren: jalan mulus, slippage kecil"
+          "nilai": 0.542,
+          "arah": 0.54,
+          "ket": "buku×tren1h: 0.452×1 — buku mengiyakan tren: jalan mulus, slippage kecil"
         },
         {
           "param": "ixDonchianVol",
           "domain": "interaksi",
           "lapis": "observasi",
-          "nilai": -0.116,
+          "nilai": -0.118,
           "arah": -0.12,
-          "ket": "breakout×volume: donchian 0.176 × volZ -0.6 — konfirmasi tipis"
+          "ket": "breakout×volume: donchian 0.179 × volZ -0.6 — konfirmasi tipis"
         },
         {
           "param": "ixFlowTren",
